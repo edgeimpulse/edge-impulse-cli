@@ -35,6 +35,10 @@ export type TransferLearningModel = {
     customParameters?: DSPGroupItem[];
     displayCategory?: BlockDisplayCategory;
     /**
+    * If set, requires this block to be scheduled on GPU.
+    */
+    indRequiresGpu?: boolean;
+    /**
     * If this object is set, then you can no longer train this block. The reason (or a migration path) is in the
     * `reasonMarkdown` and `reasonHtml` properties.
     */

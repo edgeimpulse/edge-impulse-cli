@@ -100,6 +100,7 @@ type getDatasetVersionRawDataChangesQueryParams = {
     minDate?: Date,
     maxDate?: Date,
     changeActions?: string,
+    includeDeleted?: boolean,
 };
 
 type listDatasetVersionsQueryParams = {
@@ -409,6 +410,7 @@ export class DatasetVersionsApi {
      * @param minDate Only include samples that where added after the date given
      * @param maxDate Only include samples that were added before the date given
      * @param changeActions Only include changes with an action within the given list of actions, given as a JSON string
+     * @param includeDeleted Whether to include deleted items
      */
     public async getDatasetVersionRawDataChanges (projectId: number, datasetVersionId: number, queryParams: getDatasetVersionRawDataChangesQueryParams, options: {
         headers: { [name: string]: string },
@@ -524,6 +526,9 @@ export class DatasetVersionsApi {
         }
         if (typeof queryParams?.changeActions !== 'undefined' && queryParams?.changeActions !== null) {
             queryParameters['changeActions'] = <string><any>queryParams.changeActions;
+        }
+        if (typeof queryParams?.includeDeleted !== 'undefined' && queryParams?.includeDeleted !== null) {
+            queryParameters['includeDeleted'] = <string><any>queryParams.includeDeleted;
         }
         localVarHeaderParams = {
             ...localVarHeaderParams,

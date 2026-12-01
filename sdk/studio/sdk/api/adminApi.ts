@@ -5010,7 +5010,7 @@ export class AdminApi {
      * Admin-only API to list all information about this organization.
      * @summary Organization information
      * @param organizationId Organization ID
-     * @param includeDeleted Whether to include deleted entities (users, projects, orgs)
+     * @param includeDeleted Whether to include deleted items
      */
     public async adminGetOrganizationInfo (organizationId: number, queryParams?: adminGetOrganizationInfoQueryParams, options: {
         headers: { [name: string]: string },
@@ -5399,7 +5399,7 @@ export class AdminApi {
      * Admin-only API to get the list of all organizations.
      * @summary Get all organizations
      * @param active Whether to search for entities (users, orgs) active in the last X days
-     * @param includeDeleted Whether to include deleted entities (users, projects, orgs)
+     * @param includeDeleted Whether to include deleted items
      * @param sort Fields and order to sort query by
      * @param filters 
      * @param limit Maximum number of results

@@ -4858,7 +4858,7 @@ export class OrganizationsApi {
      * @summary White Label Admin - Get organization information
      * @param organizationId Organization ID
      * @param innerOrganizationId Organization ID within the context of a white label
-     * @param includeDeleted Whether to include deleted entities (users, projects, orgs)
+     * @param includeDeleted Whether to include deleted items
      */
     public async whitelabelAdminGetOrganizationInfo (organizationId: number, innerOrganizationId: number, queryParams?: whitelabelAdminGetOrganizationInfoQueryParams, options: {
         headers: { [name: string]: string },
@@ -5283,7 +5283,7 @@ export class OrganizationsApi {
      * @summary White Label Admin - Get all organizations within a white label
      * @param organizationId Organization ID
      * @param active Whether to search for entities (users, orgs) active in the last X days
-     * @param includeDeleted Whether to include deleted entities (users, projects, orgs)
+     * @param includeDeleted Whether to include deleted items
      * @param sort Fields and order to sort query by
      * @param filters 
      * @param limit Maximum number of results

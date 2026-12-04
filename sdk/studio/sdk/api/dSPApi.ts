@@ -35,7 +35,7 @@ import { Authentication, VoidAuth, RequestOptionsType, convertISODateStringsOnOb
 import { HttpBasicAuth, ApiKeyAuth, OAuth } from '../model/models';
 
 import { HttpError, RequestDetailedFile, RequestFile } from './apis';
-import type { DSPConfigRequest, DSPConfigResponse, DSPMetadataResponse, DspAutotunerResults, DspFeatureImportanceResponse, DspFeatureLabelsResponse, DspPerformanceAllVariantsResponse, DspRunRequestWithFeatures, DspRunRequestWithoutFeatures, DspRunRequestWithoutFeaturesReadOnly, DspRunResponse, DspRunResponseWithSample, DspSampleFeaturesResponse, DspTrainedFeaturesResponse, GenericApiResponse, GetSampleDspResponse, RawDataCategory, StartJobResponse } from '../model/models';
+import type { DSPConfigRequest, DSPConfigResponse, DSPMetadataResponse, DspAutotunerResults, DspCustomCodeResponse, DspFeatureImportanceResponse, DspFeatureLabelsResponse, DspPerformanceAllVariantsResponse, DspRunRequestWithFeatures, DspRunRequestWithoutFeatures, DspRunRequestWithoutFeaturesReadOnly, DspRunResponse, DspRunResponseWithSample, DspSampleFeaturesResponse, DspTrainedFeaturesResponse, GenericApiResponse, GetSampleDspResponse, PreviewDspCustomCodeRequest, PreviewDspCustomCodeResponse, RawDataCategory, SaveDspCustomCodeRequest, StartJobResponse } from '../model/models';
 
 function isDetailedRequestFile(file: RequestFile): file is RequestDetailedFile {
     return typeof file === 'object' && file !== null && 'value' in file;
@@ -102,6 +102,11 @@ type getDspSampleSliceQueryParams = {
     truncateStructuredLabels?: boolean,
 };
 
+type previewDspCustomCodeQueryParams = {
+    sliceStart: number,
+    sliceEnd?: number,
+};
+
 type runDspSampleSliceQueryParams = {
     sliceStart: number,
     sliceEnd?: number,
@@ -110,6 +115,10 @@ type runDspSampleSliceQueryParams = {
 type runDspSampleSliceReadOnlyQueryParams = {
     sliceStart: number,
     sliceEnd?: number,
+};
+
+export type uploadDspGeneratedCodeFormParams = {
+    zip: RequestFile,
 };
 
 
@@ -1069,6 +1078,105 @@ export class DSPApi {
     }
 
     /**
+     * Retrieve editable source files for a browser-editable DSP block.
+     * @summary Get custom code
+     * @param projectId Project ID
+     * @param dspId DSP Block ID, use the impulse functions to retrieve the ID
+     */
+    public async getDspCustomCode (projectId: number, dspId: number, options: {
+        headers: { [name: string]: string },
+        responseHeadersCallback?: (headers: { [name: string]: string }) => void
+    } = {headers: { } }) : Promise<DspCustomCodeResponse> {
+        const localVarPath = this.basePath + '/api/{projectId}/dsp/{dspId}/custom-code'
+            .replace('{' + 'projectId' + '}', encodeURIComponent(String(projectId)))
+            .replace('{' + 'dspId' + '}', encodeURIComponent(String(dspId)));
+        let queryParameters: Record<string, string> = {};
+        let localVarHeaderParams: Record<string, string> = {
+            'User-Agent': 'edgeimpulse-api nodejs',
+            'Content-Type': 'application/json',
+            ...this.defaultHeaders,
+        };
+        const produces = ['application/json'];
+        // give precedence to 'application/json'
+        if (produces.indexOf('application/json') >= 0) {
+            localVarHeaderParams.Accept = 'application/json';
+        } else {
+            localVarHeaderParams.Accept = produces.join(',');
+        }
+        let localVarFormParams: LocalFormParams | undefined;
+
+        // verify required parameter 'projectId' is not null or undefined
+
+
+        if (projectId === null || projectId === undefined) {
+            throw new Error('Required parameter projectId was null or undefined when calling getDspCustomCode.');
+        }
+
+        // verify required parameter 'dspId' is not null or undefined
+
+
+        if (dspId === null || dspId === undefined) {
+            throw new Error('Required parameter dspId was null or undefined when calling getDspCustomCode.');
+        }
+
+        localVarHeaderParams = {
+            ...localVarHeaderParams,
+            ...options.headers,
+            ...this.opts.extraHeaders,
+        };
+
+        const queryString = Object.entries(queryParameters)
+            .filter(([, value]) => value !== undefined)
+            .map(([key, value]) => `${key}=${encodeURIComponent(String(value))}`)
+            .join('&');
+
+        let localVarUrl = localVarPath + (queryString ? `?${queryString}` : '');
+        let localVarRequestOptions: RequestOptionsType = {
+            method: 'GET',
+            headers: { ...localVarHeaderParams },
+        };
+
+
+        let requestOptions = localVarRequestOptions;
+        let url = localVarUrl;
+        const auth_ApiKeyAuthentication = await this.authentications.ApiKeyAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_ApiKeyAuthentication.requestOptions;
+        url = auth_ApiKeyAuthentication.url;
+
+        const auth_JWTAuthentication = await this.authentications.JWTAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_JWTAuthentication.requestOptions;
+        url = auth_JWTAuthentication.url;
+
+        const auth_JWTHttpHeaderAuthentication = await this.authentications.JWTHttpHeaderAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_JWTHttpHeaderAuthentication.requestOptions;
+        url = auth_JWTHttpHeaderAuthentication.url;
+
+        const auth_OAuth2 = await this.authentications.OAuth2.applyToRequest(requestOptions, url);
+        requestOptions = auth_OAuth2.requestOptions;
+        url = auth_OAuth2.url;
+
+        const authDefault = await this.authentications.default.applyToRequest(requestOptions, url);
+        requestOptions = authDefault.requestOptions;
+        url = authDefault.url;
+
+        applyFormParams(requestOptions, localVarFormParams);
+
+        const response = await fetch(url, requestOptions);
+        const resp = this.handleResponse(
+            response,
+            'DspCustomCodeResponse'
+        );
+        if (options?.responseHeadersCallback) {
+            const headerCb = options.responseHeadersCallback;
+            // on next tick, so we have time to handle the response
+            setTimeout(() => {
+                headerCb(Object.fromEntries(response.headers.entries()));
+            }, 0);
+        }
+        return resp;
+    }
+
+    /**
      * Retrieve the feature importance for a DSP block (only available for blocks where dimensionalityReduction is not enabled)
      * @summary Feature importance
      * @param projectId Project ID
@@ -1720,6 +1828,139 @@ export class DSPApi {
     }
 
     /**
+     * Run browser-edited DSP source files against a sample slice without saving them.
+     * @summary Preview custom code
+     * @param projectId Project ID
+     * @param dspId DSP Block ID, use the impulse functions to retrieve the ID
+     * @param sampleId Sample ID
+     * @param sliceStart Begin index of the slice
+     * @param previewDspCustomCodeRequest 
+     * @param sliceEnd End index of the slice. If not given, the sample will be sliced to the same length as the impulse input block window length.
+     */
+    public async previewDspCustomCode (projectId: number, dspId: number, sampleId: number, previewDspCustomCodeRequest: PreviewDspCustomCodeRequest, queryParams: previewDspCustomCodeQueryParams, options: {
+        headers: { [name: string]: string },
+        responseHeadersCallback?: (headers: { [name: string]: string }) => void
+    } = {headers: { } }) : Promise<PreviewDspCustomCodeResponse> {
+        const localVarPath = this.basePath + '/api/{projectId}/dsp/{dspId}/raw-data/{sampleId}/slice/run/custom-code-preview'
+            .replace('{' + 'projectId' + '}', encodeURIComponent(String(projectId)))
+            .replace('{' + 'dspId' + '}', encodeURIComponent(String(dspId)))
+            .replace('{' + 'sampleId' + '}', encodeURIComponent(String(sampleId)));
+        let queryParameters: Record<string, string> = {};
+        let localVarHeaderParams: Record<string, string> = {
+            'User-Agent': 'edgeimpulse-api nodejs',
+            'Content-Type': 'application/json',
+            ...this.defaultHeaders,
+        };
+        const produces = ['application/json'];
+        // give precedence to 'application/json'
+        if (produces.indexOf('application/json') >= 0) {
+            localVarHeaderParams.Accept = 'application/json';
+        } else {
+            localVarHeaderParams.Accept = produces.join(',');
+        }
+        let localVarFormParams: LocalFormParams | undefined;
+
+        // verify required parameter 'projectId' is not null or undefined
+
+
+        if (projectId === null || projectId === undefined) {
+            throw new Error('Required parameter projectId was null or undefined when calling previewDspCustomCode.');
+        }
+
+        // verify required parameter 'dspId' is not null or undefined
+
+
+        if (dspId === null || dspId === undefined) {
+            throw new Error('Required parameter dspId was null or undefined when calling previewDspCustomCode.');
+        }
+
+        // verify required parameter 'sampleId' is not null or undefined
+
+
+        if (sampleId === null || sampleId === undefined) {
+            throw new Error('Required parameter sampleId was null or undefined when calling previewDspCustomCode.');
+        }
+
+        // verify required parameter 'sliceStart' is not null or undefined
+
+        if (queryParams.sliceStart === null || queryParams.sliceStart === undefined) {
+            throw new Error('Required parameter queryParams.sliceStart was null or undefined when calling previewDspCustomCode.');
+        }
+
+
+        // verify required parameter 'previewDspCustomCodeRequest' is not null or undefined
+
+
+        if (previewDspCustomCodeRequest === null || previewDspCustomCodeRequest === undefined) {
+            throw new Error('Required parameter previewDspCustomCodeRequest was null or undefined when calling previewDspCustomCode.');
+        }
+
+        if (typeof queryParams?.sliceStart !== 'undefined' && queryParams?.sliceStart !== null) {
+            queryParameters['sliceStart'] = <string><any>queryParams.sliceStart;
+        }
+        if (typeof queryParams?.sliceEnd !== 'undefined' && queryParams?.sliceEnd !== null) {
+            queryParameters['sliceEnd'] = <string><any>queryParams.sliceEnd;
+        }
+        localVarHeaderParams = {
+            ...localVarHeaderParams,
+            ...options.headers,
+            ...this.opts.extraHeaders,
+        };
+
+        const queryString = Object.entries(queryParameters)
+            .filter(([, value]) => value !== undefined)
+            .map(([key, value]) => `${key}=${encodeURIComponent(String(value))}`)
+            .join('&');
+
+        let localVarUrl = localVarPath + (queryString ? `?${queryString}` : '');
+        let localVarRequestOptions: RequestOptionsType = {
+            method: 'POST',
+            headers: { ...localVarHeaderParams },
+        };
+
+        localVarRequestOptions.body = JSON.stringify(previewDspCustomCodeRequest);
+
+
+        let requestOptions = localVarRequestOptions;
+        let url = localVarUrl;
+        const auth_ApiKeyAuthentication = await this.authentications.ApiKeyAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_ApiKeyAuthentication.requestOptions;
+        url = auth_ApiKeyAuthentication.url;
+
+        const auth_JWTAuthentication = await this.authentications.JWTAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_JWTAuthentication.requestOptions;
+        url = auth_JWTAuthentication.url;
+
+        const auth_JWTHttpHeaderAuthentication = await this.authentications.JWTHttpHeaderAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_JWTHttpHeaderAuthentication.requestOptions;
+        url = auth_JWTHttpHeaderAuthentication.url;
+
+        const auth_OAuth2 = await this.authentications.OAuth2.applyToRequest(requestOptions, url);
+        requestOptions = auth_OAuth2.requestOptions;
+        url = auth_OAuth2.url;
+
+        const authDefault = await this.authentications.default.applyToRequest(requestOptions, url);
+        requestOptions = authDefault.requestOptions;
+        url = authDefault.url;
+
+        applyFormParams(requestOptions, localVarFormParams);
+
+        const response = await fetch(url, requestOptions);
+        const resp = this.handleResponse(
+            response,
+            'PreviewDspCustomCodeResponse'
+        );
+        if (options?.responseHeadersCallback) {
+            const headerCb = options.responseHeadersCallback;
+            // on next tick, so we have time to handle the response
+            setTimeout(() => {
+                headerCb(Object.fromEntries(response.headers.entries()));
+            }, 0);
+        }
+        return resp;
+    }
+
+    /**
      * Takes in a features array and runs it through the DSP block. This data should have the same frequency as set in the input block in your impulse.
      * @summary Get processed sample (from features array)
      * @param projectId Project ID
@@ -2085,6 +2326,115 @@ export class DSPApi {
     }
 
     /**
+     * Save browser-edited DSP source files and switch the impulse DSP block to custom code mode.
+     * @summary Save custom code
+     * @param projectId Project ID
+     * @param dspId DSP Block ID, use the impulse functions to retrieve the ID
+     * @param saveDspCustomCodeRequest 
+     */
+    public async saveDspCustomCode (projectId: number, dspId: number, saveDspCustomCodeRequest: SaveDspCustomCodeRequest, options: {
+        headers: { [name: string]: string },
+        responseHeadersCallback?: (headers: { [name: string]: string }) => void
+    } = {headers: { } }) : Promise<GenericApiResponse> {
+        const localVarPath = this.basePath + '/api/{projectId}/dsp/{dspId}/custom-code'
+            .replace('{' + 'projectId' + '}', encodeURIComponent(String(projectId)))
+            .replace('{' + 'dspId' + '}', encodeURIComponent(String(dspId)));
+        let queryParameters: Record<string, string> = {};
+        let localVarHeaderParams: Record<string, string> = {
+            'User-Agent': 'edgeimpulse-api nodejs',
+            'Content-Type': 'application/json',
+            ...this.defaultHeaders,
+        };
+        const produces = ['application/json'];
+        // give precedence to 'application/json'
+        if (produces.indexOf('application/json') >= 0) {
+            localVarHeaderParams.Accept = 'application/json';
+        } else {
+            localVarHeaderParams.Accept = produces.join(',');
+        }
+        let localVarFormParams: LocalFormParams | undefined;
+
+        // verify required parameter 'projectId' is not null or undefined
+
+
+        if (projectId === null || projectId === undefined) {
+            throw new Error('Required parameter projectId was null or undefined when calling saveDspCustomCode.');
+        }
+
+        // verify required parameter 'dspId' is not null or undefined
+
+
+        if (dspId === null || dspId === undefined) {
+            throw new Error('Required parameter dspId was null or undefined when calling saveDspCustomCode.');
+        }
+
+        // verify required parameter 'saveDspCustomCodeRequest' is not null or undefined
+
+
+        if (saveDspCustomCodeRequest === null || saveDspCustomCodeRequest === undefined) {
+            throw new Error('Required parameter saveDspCustomCodeRequest was null or undefined when calling saveDspCustomCode.');
+        }
+
+        localVarHeaderParams = {
+            ...localVarHeaderParams,
+            ...options.headers,
+            ...this.opts.extraHeaders,
+        };
+
+        const queryString = Object.entries(queryParameters)
+            .filter(([, value]) => value !== undefined)
+            .map(([key, value]) => `${key}=${encodeURIComponent(String(value))}`)
+            .join('&');
+
+        let localVarUrl = localVarPath + (queryString ? `?${queryString}` : '');
+        let localVarRequestOptions: RequestOptionsType = {
+            method: 'POST',
+            headers: { ...localVarHeaderParams },
+        };
+
+        localVarRequestOptions.body = JSON.stringify(saveDspCustomCodeRequest);
+
+
+        let requestOptions = localVarRequestOptions;
+        let url = localVarUrl;
+        const auth_ApiKeyAuthentication = await this.authentications.ApiKeyAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_ApiKeyAuthentication.requestOptions;
+        url = auth_ApiKeyAuthentication.url;
+
+        const auth_JWTAuthentication = await this.authentications.JWTAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_JWTAuthentication.requestOptions;
+        url = auth_JWTAuthentication.url;
+
+        const auth_JWTHttpHeaderAuthentication = await this.authentications.JWTHttpHeaderAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_JWTHttpHeaderAuthentication.requestOptions;
+        url = auth_JWTHttpHeaderAuthentication.url;
+
+        const auth_OAuth2 = await this.authentications.OAuth2.applyToRequest(requestOptions, url);
+        requestOptions = auth_OAuth2.requestOptions;
+        url = auth_OAuth2.url;
+
+        const authDefault = await this.authentications.default.applyToRequest(requestOptions, url);
+        requestOptions = authDefault.requestOptions;
+        url = authDefault.url;
+
+        applyFormParams(requestOptions, localVarFormParams);
+
+        const response = await fetch(url, requestOptions);
+        const resp = this.handleResponse(
+            response,
+            'GenericApiResponse'
+        );
+        if (options?.responseHeadersCallback) {
+            const headerCb = options.responseHeadersCallback;
+            // on next tick, so we have time to handle the response
+            setTimeout(() => {
+                headerCb(Object.fromEntries(response.headers.entries()));
+            }, 0);
+        }
+        return resp;
+    }
+
+    /**
      * Set configuration parameters for the DSP block. Only values set in the body will be overwritten.
      * @summary Set config
      * @param projectId Project ID
@@ -2291,6 +2641,125 @@ export class DSPApi {
         const resp = this.handleResponse(
             response,
             'StartJobResponse'
+        );
+        if (options?.responseHeadersCallback) {
+            const headerCb = options.responseHeadersCallback;
+            // on next tick, so we have time to handle the response
+            setTimeout(() => {
+                headerCb(Object.fromEntries(response.headers.entries()));
+            }, 0);
+        }
+        return resp;
+    }
+
+    /**
+     * Replace Python->C++ regenerated code library for this DSP block. This is an internal API.
+     * @summary Upload generated code
+     * @param projectId Project ID
+     * @param dspId DSP Block ID, use the impulse functions to retrieve the ID
+     * @param zip 
+     */
+    public async uploadDspGeneratedCode (projectId: number, dspId: number, params: uploadDspGeneratedCodeFormParams, options: {
+        headers: { [name: string]: string },
+        responseHeadersCallback?: (headers: { [name: string]: string }) => void
+    } = {headers: { } }) : Promise<GenericApiResponse> {
+        const localVarPath = this.basePath + '/api/{projectId}/dsp/{dspId}/upload-codegen'
+            .replace('{' + 'projectId' + '}', encodeURIComponent(String(projectId)))
+            .replace('{' + 'dspId' + '}', encodeURIComponent(String(dspId)));
+        let queryParameters: Record<string, string> = {};
+        let localVarHeaderParams: Record<string, string> = {
+            'User-Agent': 'edgeimpulse-api nodejs',
+            'Content-Type': 'application/json',
+            ...this.defaultHeaders,
+        };
+        const produces = ['application/json'];
+        // give precedence to 'application/json'
+        if (produces.indexOf('application/json') >= 0) {
+            localVarHeaderParams.Accept = 'application/json';
+        } else {
+            localVarHeaderParams.Accept = produces.join(',');
+        }
+        let localVarFormParams: LocalFormParams | undefined;
+
+        // verify required parameter 'projectId' is not null or undefined
+
+
+        if (projectId === null || projectId === undefined) {
+            throw new Error('Required parameter projectId was null or undefined when calling uploadDspGeneratedCode.');
+        }
+
+        // verify required parameter 'dspId' is not null or undefined
+
+
+        if (dspId === null || dspId === undefined) {
+            throw new Error('Required parameter dspId was null or undefined when calling uploadDspGeneratedCode.');
+        }
+
+        // verify required parameter 'zip' is not null or undefined
+        if (params.zip === null || params.zip === undefined) {
+            throw new Error('Required parameter params.zip was null or undefined when calling uploadDspGeneratedCode.');
+        }
+
+
+
+        localVarHeaderParams = {
+            ...localVarHeaderParams,
+            ...options.headers,
+            ...this.opts.extraHeaders,
+        };
+
+        if (params.zip !== undefined) {
+            localVarFormParams = ensureFormData(localVarFormParams);
+
+            const zipFiles = Array.isArray(params.zip) ? params.zip : [params.zip];
+
+            for (const f of zipFiles) {
+                const file = toBlobPart(f);
+                localVarFormParams.append('zip', new BlobCtor([file.value], {
+                    type: file.type
+                }), file.filename);
+            }
+        }
+        const queryString = Object.entries(queryParameters)
+            .filter(([, value]) => value !== undefined)
+            .map(([key, value]) => `${key}=${encodeURIComponent(String(value))}`)
+            .join('&');
+
+        let localVarUrl = localVarPath + (queryString ? `?${queryString}` : '');
+        let localVarRequestOptions: RequestOptionsType = {
+            method: 'POST',
+            headers: { ...localVarHeaderParams },
+        };
+
+
+        let requestOptions = localVarRequestOptions;
+        let url = localVarUrl;
+        const auth_ApiKeyAuthentication = await this.authentications.ApiKeyAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_ApiKeyAuthentication.requestOptions;
+        url = auth_ApiKeyAuthentication.url;
+
+        const auth_JWTAuthentication = await this.authentications.JWTAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_JWTAuthentication.requestOptions;
+        url = auth_JWTAuthentication.url;
+
+        const auth_JWTHttpHeaderAuthentication = await this.authentications.JWTHttpHeaderAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_JWTHttpHeaderAuthentication.requestOptions;
+        url = auth_JWTHttpHeaderAuthentication.url;
+
+        const auth_OAuth2 = await this.authentications.OAuth2.applyToRequest(requestOptions, url);
+        requestOptions = auth_OAuth2.requestOptions;
+        url = auth_OAuth2.url;
+
+        const authDefault = await this.authentications.default.applyToRequest(requestOptions, url);
+        requestOptions = authDefault.requestOptions;
+        url = authDefault.url;
+
+        applyFormParams(requestOptions, localVarFormParams);
+
+        const response = await fetch(url, requestOptions);
+        const resp = this.handleResponse(
+            response,
+            'GenericApiResponse'
         );
         if (options?.responseHeadersCallback) {
             const headerCb = options.responseHeadersCallback;

@@ -30,6 +30,7 @@ export type DSPInfo = {
     supportedTargets?: string[];
     // When set, "Normalize features" will not be displayed and data won't be normalized
     dontAllowDataNormalization?: boolean;
+    runtime: 'pyodide_v1' | undefined;
 };
 
 export type DSPParameters = {

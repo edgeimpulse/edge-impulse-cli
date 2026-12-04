@@ -65,4 +65,14 @@ export type DSPInfo = {
     * Whether this DSP block uses state.
     */
     usesState?: boolean;
+    /**
+    * Current version of the block. For built-in blocks, the value of dspItem.implementationVersion. For organizational
+    * blocks with pyodide_v1 runtime, the value of dspItem.organization.version.
+    */
+    currentBlockVersion: number;
+    /**
+    * Latest available version of the block. For built-in blocks, the latest implementationVersion. For organizational
+    * blocks with pyodide_v1 runtime, the latest version of the DSP block. Otherwise 1.
+    */
+    latestAvailableBlockVersion: number;
 };

@@ -14,10 +14,18 @@ export type DSPBlock = {
     latestImplementationVersion: number;
     organizationId?: number;
     organizationDspId?: number;
+    organizationDspVersion?: number;
     blockType: BlockType;
     namedAxes?: DSPNamedAxis[];
     /**
     * List of target devices that support this DSP block. If undefined this block works on all targets.
     */
     supportedTargets?: string[];
+    /**
+    * Where this DSP block runs
+    */
+    runtime: DSPBlockRuntimeEnum;
 };
+
+export type DSPBlockRuntimeEnum = 'container' | 'pyodide_v1' | 'built_in';
+export const DSPBlockRuntimeEnumValues: string[] = [ 'container', 'pyodide_v1', 'built_in' ];

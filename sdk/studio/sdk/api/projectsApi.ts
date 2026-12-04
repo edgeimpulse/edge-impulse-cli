@@ -35,7 +35,7 @@ import { Authentication, VoidAuth, RequestOptionsType, convertISODateStringsOnOb
 import { HttpBasicAuth, ApiKeyAuth, OAuth } from '../model/models';
 
 import { HttpError, RequestDetailedFile, RequestFile } from './apis';
-import type { AddApiKeyResponse, AddCollaboratorRequest, AddHmacKeyRequest, AddIngestionOnlyProjectApiKeyRequest, AddProjectActiveExtensionRequest, AddProjectApiKeyRequest, ConvertParquetToCsvResponse, CreateProjectRequest, CreateProjectResponse, DevelopmentBoardsResponse, DevelopmentKeysResponse, EntityCreatedResponse, GenericApiResponse, GetAIActionResponse, GetCsvWizardUploadedFileInfo, GetCurrentApiKeyInfoResponse, GetExtensionSharedStateListResponse, GetHmacDevkeyResponse, GetModelVariantsResponse, GetProjectActiveExtensionsResponse, GetSyntheticDataConfigResponse, GetTargetConstraintsResponse, LastModificationDateResponse, ListAIActionsResponse, ListApiKeysResponse, ListEmailResponse, ListHmacKeysResponse, ListProjectAvailableExtensionsResponse, ListProjectsResponse, ListPublicProjectTypesResponse, ListPublicProjectsResponse, ListPublicVersionsResponse, ListSamplesResponse, ListVersionsResponse, PreviewAIActionsSamplesRequest, ProjectDataAxesSummaryResponse, ProjectDataIntervalResponse, ProjectDismissNotificationRequest, ProjectDownloadsResponse, ProjectInfoResponse, ProjectInfoSummaryResponse, ProjectTrainingDataSummaryResponse, RemoveCollaboratorRequest, RemoveProjectActiveExtensionResponse, SetAIActionsOrderRequest, SetExtensionSharedStateResponse, SetProjectComputeTimeRequest, SetProjectDspFileSizeRequest, SocketTokenResponse, TargetConstraints, TransferOwnershipOrganizationRequest, UpdateAIActionRequest, UpdateProjectRequest, UpdateProjectTagsRequest, UpdateVersionRequest, UploadReadmeImageResponse } from '../model/models';
+import type { AddApiKeyResponse, AddCollaboratorRequest, AddHmacKeyRequest, AddIngestionOnlyProjectApiKeyRequest, AddProjectActiveExtensionRequest, AddProjectApiKeyRequest, ConvertParquetToCsvResponse, CreateProjectRequest, CreateProjectResponse, DevelopmentBoardsResponse, DevelopmentKeysResponse, EntityCreatedResponse, GenericApiResponse, GetAIActionResponse, GetCodeGenerationConfigResponse, GetCsvWizardUploadedFileInfo, GetCurrentApiKeyInfoResponse, GetExtensionSharedStateListResponse, GetHmacDevkeyResponse, GetModelVariantsResponse, GetProjectActiveExtensionsResponse, GetSyntheticDataConfigResponse, GetTargetConstraintsResponse, LastModificationDateResponse, ListAIActionsResponse, ListApiKeysResponse, ListEmailResponse, ListHmacKeysResponse, ListProjectAvailableExtensionsResponse, ListProjectsResponse, ListPublicProjectTypesResponse, ListPublicProjectsResponse, ListPublicVersionsResponse, ListSamplesResponse, ListVersionsResponse, PreviewAIActionsSamplesRequest, ProjectDataAxesSummaryResponse, ProjectDataIntervalResponse, ProjectDismissNotificationRequest, ProjectDownloadsResponse, ProjectInfoResponse, ProjectInfoSummaryResponse, ProjectTrainingDataSummaryResponse, RemoveCollaboratorRequest, RemoveProjectActiveExtensionResponse, SetAIActionsOrderRequest, SetExtensionSharedStateResponse, SetProjectComputeTimeRequest, SetProjectDspFileSizeRequest, SocketTokenResponse, TargetConstraints, TransferOwnershipOrganizationRequest, UpdateAIActionRequest, UpdateProjectRequest, UpdateProjectTagsRequest, UpdateVersionRequest, UploadReadmeImageResponse } from '../model/models';
 
 function isDetailedRequestFile(file: RequestFile): file is RequestDetailedFile {
     return typeof file === 'object' && file !== null && 'value' in file;
@@ -1862,6 +1862,96 @@ export class ProjectsApi {
         const resp = this.handleResponse(
             response,
             'GetAIActionResponse'
+        );
+        if (options?.responseHeadersCallback) {
+            const headerCb = options.responseHeadersCallback;
+            // on next tick, so we have time to handle the response
+            setTimeout(() => {
+                headerCb(Object.fromEntries(response.headers.entries()));
+            }, 0);
+        }
+        return resp;
+    }
+
+    /**
+     * Lists config for AI code generation
+     * @summary Get code generation config
+     * @param projectId Project ID
+     */
+    public async getCodeGenerationConfig (projectId: number, options: {
+        headers: { [name: string]: string },
+        responseHeadersCallback?: (headers: { [name: string]: string }) => void
+    } = {headers: { } }) : Promise<GetCodeGenerationConfigResponse> {
+        const localVarPath = this.basePath + '/api/{projectId}/code-generation/config'
+            .replace('{' + 'projectId' + '}', encodeURIComponent(String(projectId)));
+        let queryParameters: Record<string, string> = {};
+        let localVarHeaderParams: Record<string, string> = {
+            'User-Agent': 'edgeimpulse-api nodejs',
+            'Content-Type': 'application/json',
+            ...this.defaultHeaders,
+        };
+        const produces = ['application/json'];
+        // give precedence to 'application/json'
+        if (produces.indexOf('application/json') >= 0) {
+            localVarHeaderParams.Accept = 'application/json';
+        } else {
+            localVarHeaderParams.Accept = produces.join(',');
+        }
+        let localVarFormParams: LocalFormParams | undefined;
+
+        // verify required parameter 'projectId' is not null or undefined
+
+
+        if (projectId === null || projectId === undefined) {
+            throw new Error('Required parameter projectId was null or undefined when calling getCodeGenerationConfig.');
+        }
+
+        localVarHeaderParams = {
+            ...localVarHeaderParams,
+            ...options.headers,
+            ...this.opts.extraHeaders,
+        };
+
+        const queryString = Object.entries(queryParameters)
+            .filter(([, value]) => value !== undefined)
+            .map(([key, value]) => `${key}=${encodeURIComponent(String(value))}`)
+            .join('&');
+
+        let localVarUrl = localVarPath + (queryString ? `?${queryString}` : '');
+        let localVarRequestOptions: RequestOptionsType = {
+            method: 'GET',
+            headers: { ...localVarHeaderParams },
+        };
+
+
+        let requestOptions = localVarRequestOptions;
+        let url = localVarUrl;
+        const auth_ApiKeyAuthentication = await this.authentications.ApiKeyAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_ApiKeyAuthentication.requestOptions;
+        url = auth_ApiKeyAuthentication.url;
+
+        const auth_JWTAuthentication = await this.authentications.JWTAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_JWTAuthentication.requestOptions;
+        url = auth_JWTAuthentication.url;
+
+        const auth_JWTHttpHeaderAuthentication = await this.authentications.JWTHttpHeaderAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_JWTHttpHeaderAuthentication.requestOptions;
+        url = auth_JWTHttpHeaderAuthentication.url;
+
+        const auth_OAuth2 = await this.authentications.OAuth2.applyToRequest(requestOptions, url);
+        requestOptions = auth_OAuth2.requestOptions;
+        url = auth_OAuth2.url;
+
+        const authDefault = await this.authentications.default.applyToRequest(requestOptions, url);
+        requestOptions = authDefault.requestOptions;
+        url = authDefault.url;
+
+        applyFormParams(requestOptions, localVarFormParams);
+
+        const response = await fetch(url, requestOptions);
+        const resp = this.handleResponse(
+            response,
+            'GetCodeGenerationConfigResponse'
         );
         if (options?.responseHeadersCallback) {
             const headerCb = options.responseHeadersCallback;

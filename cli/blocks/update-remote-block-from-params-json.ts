@@ -369,6 +369,7 @@ export class UpdateRemoteBlockFromParamsJson {
 
         let diffCheck: { [K in TL]: { oldVal: any, newVal: any } } = {
             port: { oldVal: remoteBlock.port, newVal: params.info.port },
+            runtime: { oldVal: remoteBlock.runtime, newVal: params.info.runtime ?? 'container' },
         };
         return <{ [k: string]: { oldVal: any, newVal: any } }>diffCheck;
     }

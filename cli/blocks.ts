@@ -20,7 +20,7 @@ import {
     getUploadTypeForBlockType,
     uploadFileToSignedUrl,
 } from './blocks/custom-block-upload';
-import { BlockConfigManager } from './blocks/block-config-manager';
+import { BlockConfig, BlockConfigManager } from './blocks/block-config-manager';
 import { addOrganizationDeployBlockFormParams } from '../sdk/studio/sdk/api';
 import { CLIBlockType } from '../shared/parameters-json-types';
 import { TurnOptionalIntoOrUndefined, UpdateRemoteBlockFromParamsJson } from './blocks/update-remote-block-from-params-json';
@@ -301,7 +301,7 @@ let pushingBlockJobId: { organizationId: number, jobId: number } | undefined;
     if (pushCommand) {
         // Tar & compress the repository and push to the endpoint
 
-        let currentBlockConfig;
+        let currentBlockConfig: BlockConfig | null = null;
         try {
             currentBlockConfig = await blockConfigManager.loadConfig({
                 throwOnMissingParams: false,
@@ -507,6 +507,7 @@ let pushingBlockJobId: { organizationId: number, jobId: number } | undefined;
                         organizationId, newObj);
                 }
                 else if (currentBlockConfig.type === 'dsp') {
+                    const runtime = currentBlockConfig.parameters.info.runtime ?? 'container';
 
                     let portChoices: {name: string, value: number}[] = [];
 
@@ -515,7 +516,7 @@ let pushingBlockJobId: { organizationId: number, jobId: number } | undefined;
                     // note: we expect to find only a single 'EXPOSE' directive in
                     // the Dockerfile, otherwise the first found will be used.
                     let dockerChoice: number | undefined;
-                    if (await pathExists(dockerfilePath)) {
+                    if (runtime === 'container' && await pathExists(dockerfilePath)) {
                         let dockerfileLines = (await fs.promises.readFile(dockerfilePath))
                                 .toString('utf-8').split('\n');
                         let exposeLine = dockerfileLines.find(x => x.toLowerCase().startsWith('expose'));
@@ -538,7 +539,11 @@ let pushingBlockJobId: { organizationId: number, jobId: number } | undefined;
 
                     // when no port setting is detected or
                     // multiple unique settings.
-                    if (((typeof parametersChoice !== 'number') && (typeof dockerChoice !== 'number')) ||
+                    if (runtime === 'pyodide_v1') {
+                        currentBlockConfig.parameters.info.port = undefined;
+                        await blockConfigManager.saveParameters(currentBlockConfig.parameters);
+                    }
+                    else if (((typeof parametersChoice !== 'number') && (typeof dockerChoice !== 'number')) ||
                         ((typeof parametersChoice === 'number') && (typeof dockerChoice === 'number')
                             && parametersChoice !== dockerChoice)) {
 
@@ -566,12 +571,15 @@ let pushingBlockJobId: { organizationId: number, jobId: number } | undefined;
                         await blockConfigManager.saveParameters(currentBlockConfig.parameters);
                     }
 
-                    console.log(`Pushing block listening on port: ${currentBlockConfig.parameters.info.port}`);
+                    if (currentBlockConfig.parameters.info.runtime !== 'pyodide_v1') {
+                        console.log(`Pushing block listening on port: ${currentBlockConfig.parameters.info.port}`);
+                    }
 
                     // If you get a type error here, it means that a new field was added to the add request
                     // and you need to update the parameters json spec (or set the field to undefined) here.
                     const newObj: TurnOptionalIntoOrUndefined<models.AddOrganizationDspBlockRequest> = {
                         name: blockName,
+                        runtime: runtime,
                         dockerContainer: '',
                         description: blockDescription,
                         port: currentBlockConfig.parameters.info.port || 80,
@@ -1000,6 +1008,12 @@ let pushingBlockJobId: { organizationId: number, jobId: number } | undefined;
                     organizationStudioPath);
             }
             else if (currentBlockConfig.type === 'dsp') {
+                if (currentBlockConfig.parameters.info.runtime === 'pyodide_v1') {
+                    console.log(`Done... DSP Block "${blockName}" is now available for all projects in your organization!`);
+                    console.log(`Just head to **Create impulse** and click 'Add processing block' to use this block.`);
+                    process.exit(0);
+                }
+
                 process.stdout.write(`Wait a moment, we're spinning up a container for this DSP block...  `);
 
                 let spinIv = spinner();

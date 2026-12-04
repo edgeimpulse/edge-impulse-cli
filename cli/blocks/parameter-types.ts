@@ -4,6 +4,9 @@ import { DSPParameterItem, DSPParameterResponse, DSPParameters } from "../../sha
 export type DSPBlockParametersJson = {
     version: 1,
     type: 'dsp',
+    info: DSPParameterResponse['info'] & {
+        runtime?: models.OrganizationDspBlockRuntime,
+    },
 } & DSPParameterResponse;
 
 export type DeployBlockParametersJson = {

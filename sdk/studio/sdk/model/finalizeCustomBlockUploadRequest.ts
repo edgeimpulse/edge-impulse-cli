@@ -21,5 +21,5 @@ export type FinalizeCustomBlockUploadRequest = {
     blockId: number;
 };
 
-export type FinalizeCustomBlockUploadRequestTypeEnum = 'transform' | 'deploy' | 'dsp' | 'transferLearning';
-export const FinalizeCustomBlockUploadRequestTypeEnumValues: string[] = [ 'transform', 'deploy', 'dsp', 'transferLearning' ];
+export type FinalizeCustomBlockUploadRequestTypeEnum = 'transform' | 'deploy' | 'dsp' | 'transferLearning' | 'target';
+export const FinalizeCustomBlockUploadRequestTypeEnumValues: string[] = [ 'transform', 'deploy', 'dsp', 'transferLearning', 'target' ];

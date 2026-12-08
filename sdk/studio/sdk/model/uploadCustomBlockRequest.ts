@@ -6,5 +6,5 @@ export type UploadCustomBlockRequest = {
     blockId: number;
 };
 
-export type UploadCustomBlockRequestTypeEnum = 'transform' | 'deploy' | 'dsp' | 'transferLearning';
-export const UploadCustomBlockRequestTypeEnumValues: string[] = [ 'transform', 'deploy', 'dsp', 'transferLearning' ];
+export type UploadCustomBlockRequestTypeEnum = 'transform' | 'deploy' | 'dsp' | 'transferLearning' | 'target';
+export const UploadCustomBlockRequestTypeEnumValues: string[] = [ 'transform', 'deploy', 'dsp', 'transferLearning', 'target' ];

@@ -3,10 +3,15 @@
 import type { BuildOnDeviceModelRequestCodeGeneration } from './buildOnDeviceModelRequestCodeGeneration';
 import type { DeploymentTargetEngine } from './deploymentTargetEngine';
 import type { KerasModelVariantEnum } from './kerasModelVariantEnum';
+import type { TargetBlockDeploymentSelection } from './targetBlockDeploymentSelection';
 
+/**
+* Exactly one of deployBlockId or targetBlock must be provided.
+*/
 export type BuildOrganizationOnDeviceModelRequest = {
     engine: DeploymentTargetEngine;
-    deployBlockId: number;
+    deployBlockId?: number;
+    targetBlock?: TargetBlockDeploymentSelection;
     modelType?: KerasModelVariantEnum;
     /**
     * List of custom parameters for this deployment job (see the list of parameters that the block exposes in

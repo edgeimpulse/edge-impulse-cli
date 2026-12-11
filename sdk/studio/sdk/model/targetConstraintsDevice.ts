@@ -4,6 +4,23 @@ import type { TargetProcessor } from './targetProcessor';
 
 export type TargetConstraintsDevice = {
     /**
+    * Organization target block containing the selected physical target. This is experimental and may change in the
+    * future.
+    */
+    targetBlockId?: number;
+    /**
+    * Content hash of the selected target-block implementation. This is experimental and may change in the future.
+    */
+    targetBlockContentHash?: string;
+    /**
+    * Physical target key within the target block's parameters.json. This is experimental and may change in the future.
+    */
+    targetKey?: string;
+    /**
+    * Deployment option key within the selected target block. This is experimental and may change in the future.
+    */
+    deploymentOptionKey?: string;
+    /**
     * Target processors
     */
     processors?: TargetProcessor[];

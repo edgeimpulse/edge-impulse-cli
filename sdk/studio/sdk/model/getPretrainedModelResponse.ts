@@ -28,7 +28,7 @@ export type GetPretrainedModelResponse = {
         profileInfo?: {
             float32?: ProfileModelInfo;
             int8?: ProfileModelInfo;
-            table: ProfileModelTable;
+            table?: ProfileModelTable;
         };
         inputs: PretrainedModelTensor[];
         outputs: PretrainedModelTensor[];

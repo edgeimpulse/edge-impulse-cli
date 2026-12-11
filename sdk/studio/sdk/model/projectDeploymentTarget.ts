@@ -5,6 +5,7 @@ import type { DeploymentTargetBadge } from './deploymentTargetBadge';
 import type { DeploymentTargetEngine } from './deploymentTargetEngine';
 import type { DeploymentTargetRedirect } from './deploymentTargetRedirect';
 import type { DeploymentTargetVariant } from './deploymentTargetVariant';
+import type { TargetBlockDeploymentTarget } from './targetBlockDeploymentTarget';
 
 export type ProjectDeploymentTarget = {
     name: string;
@@ -77,6 +78,7 @@ export type ProjectDeploymentTarget = {
     * future.
     */
     redirect?: DeploymentTargetRedirect;
+    targetBlock?: TargetBlockDeploymentTarget;
     /**
     * Whether this deployment target is recommended for the project based on connected devices.
     */

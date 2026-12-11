@@ -3,6 +3,7 @@
 import type { KerasCustomMetric } from './kerasCustomMetric';
 import type { KerasModelVariantEnum } from './kerasModelVariantEnum';
 import type { ProfileModelInfoMemory } from './profileModelInfoMemory';
+import type { ProfileModelInfoTargetBlock } from './profileModelInfoTargetBlock';
 
 export type ProfileTfLiteResponse = {
     /**
@@ -13,6 +14,11 @@ export type ProfileTfLiteResponse = {
     * Optional error description (set if 'success' was false)
     */
     error?: string;
+    /**
+    * Identifies the target-block implementation, physical target and deployment option that produced these
+    * measurements. Omitted for Studio's built-in profiling. This is experimental and may change in the future.
+    */
+    targetBlock?: ProfileModelInfoTargetBlock;
     variant: KerasModelVariantEnum;
     device: string;
     tfliteFileSizeBytes: number;

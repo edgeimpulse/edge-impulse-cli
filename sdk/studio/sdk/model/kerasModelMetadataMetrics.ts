@@ -55,6 +55,12 @@ export type KerasModelMetadataMetrics = {
         * Specific error during profiling (e.g. model not supported)
         */
         profilingError?: string;
+        /**
+        * Whether profiling used a target block or Studio's built-in profiler. This is experimental and may change in
+        * the
+        * future.
+        */
+        source?: KerasModelMetadataMetricsOnDevicePerformanceSourceEnum;
     }[];
     predictions?: ModelPrediction[];
     visualization: KerasModelMetadataMetricsVisualizationEnum;
@@ -71,6 +77,9 @@ export type KerasModelMetadataMetrics = {
     profilingJobFailed?: boolean;
     additionalMetrics: AdditionalMetric[];
 };
+
+export type KerasModelMetadataMetricsOnDevicePerformanceSourceEnum = 'target' | 'built-in';
+export const KerasModelMetadataMetricsOnDevicePerformanceSourceEnumValues: string[] = [ 'target', 'built-in' ];
 
 export type KerasModelMetadataMetricsVisualizationEnum = 'featureExplorer' | 'dataExplorer' | 'none';
 export const KerasModelMetadataMetricsVisualizationEnumValues: string[] = [ 'featureExplorer', 'dataExplorer', 'none' ];

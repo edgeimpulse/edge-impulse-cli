@@ -4,6 +4,7 @@ import type { EnterpriseTrial } from './enterpriseTrial';
 import type { Permission } from './permission';
 import type { Project } from './project';
 import type { StaffInfo } from './staffInfo';
+import type { UIState } from './uIState';
 import type { User } from './user';
 import type { UserEula } from './userEula';
 import type { UserExperiment } from './userExperiment';
@@ -158,4 +159,5 @@ export type GetUserResponse = {
     * List of all Vendor End-User License Agreements that the user has accepted, or could accept.
     */
     eulas: UserEula[];
+    uiState: UIState;
 };

@@ -26,6 +26,23 @@ export type DeployBlockParametersJson = {
     parameters: DSPParameterItem[];
 };
 
+export type TargetBlockParametersJson = {
+    version: 1,
+    type: 'target',
+    info: {
+        name: string,
+        description: string,
+        requestsCpu?: number,
+        requestsMemory?: number,
+        limitsCpu?: number,
+        limitsMemory?: number,
+        sourceCodeDownloadStaffOnly?: boolean,
+    },
+    deploymentOptions: Record<string, unknown>,
+    targets: Record<string, unknown>,
+    parameters: unknown[],
+};
+
 export type MachineLearningBlockParametersJson = {
     version: 1,
     type: 'machine-learning',
@@ -92,4 +109,4 @@ export type TransformBlockParametersJson = {
 
 export type ParametersJsonType = DSPBlockParametersJson | DeployBlockParametersJson |
     MachineLearningBlockParametersJson | SyntheticDataBlockParametersJson |
-    TransformBlockParametersJson | AIActionBlockParametersJson;
+    TransformBlockParametersJson | AIActionBlockParametersJson | TargetBlockParametersJson;

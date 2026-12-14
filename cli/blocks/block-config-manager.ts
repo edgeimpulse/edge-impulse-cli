@@ -8,7 +8,7 @@ import {
     AIActionBlockParametersJson,
     DeployBlockParametersJson, DSPBlockParametersJson,
     MachineLearningBlockParametersJson, ParametersJsonType,
-    SyntheticDataBlockParametersJson, TransformBlockParametersJson
+    SyntheticDataBlockParametersJson, TargetBlockParametersJson, TransformBlockParametersJson
 } from './parameter-types';
 import { BlockConfigItemV2, BlockConfigV2, DSPParameterItem } from '../../shared/parameters-json-types';
 
@@ -110,6 +110,10 @@ export type BlockConfig = {
     type: 'ai-action',
     config: BlockConfigItemV2 | null,
     parameters: AIActionBlockParametersJson,
+} | {
+    type: 'target',
+    config: BlockConfigItemV2 | null,
+    parameters: TargetBlockParametersJson,
 };
 
 export class BlockConfigManager {
@@ -268,6 +272,16 @@ export class BlockConfigManager {
                     }
                     return {
                         type: 'ai-action',
+                        config: config,
+                        parameters: parameters,
+                    };
+                }
+                case 'target': {
+                    if (parameters.version !== 1) {
+                        throw new Error(`Unexpected value for "version" in "parameters.json" (expected 1)`);
+                    }
+                    return {
+                        type: 'target',
                         config: config,
                         parameters: parameters,
                     };

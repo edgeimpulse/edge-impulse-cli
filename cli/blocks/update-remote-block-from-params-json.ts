@@ -2,7 +2,7 @@
 
 import { AIActionBlockParametersJson, DeployBlockParametersJson, DSPBlockParametersJson,
     MachineLearningBlockParametersJson, SyntheticDataBlockParametersJson,
-    TransformBlockParametersJson } from "./parameter-types";
+    TargetBlockParametersJson, TransformBlockParametersJson } from "./parameter-types";
 import * as models from  '../../sdk/studio/sdk/model/models';
 import { EdgeImpulseConfig } from '../../cli-common/config';
 import { updateOrganizationDeployBlockFormParams } from "../../sdk/studio/sdk/api";
@@ -435,6 +435,59 @@ export class UpdateRemoteBlockFromParamsJson {
         return <{ [k: string]: { oldVal: any, newVal: any } }>diffCheck;
     }
     // End Deploy blocks
+
+    // Begin target blocks
+    async getDiffedPropertiesForTargetBlock(
+        organizationId: number,
+        blockId: number,
+        params: TargetBlockParametersJson,
+    ) {
+        const remoteBlock = (await this._config.api.organizationBlocks.getOrganizationTargetBlock(
+            organizationId, blockId)).targetBlock;
+        return this.getDiffedProperties(this.targetBlockDiffCheck(params, remoteBlock));
+    }
+
+    async updateTargetBlock(
+        organizationId: number,
+        blockId: number,
+        params: TargetBlockParametersJson,
+    ) {
+        const remoteBlock = (await this._config.api.organizationBlocks.getOrganizationTargetBlock(
+            organizationId, blockId)).targetBlock;
+        const diffCheck = this.targetBlockDiffCheck(params, remoteBlock);
+        const { shouldUpdate, updateObj } =
+            this.getUpdatedObject<models.UpdateOrganizationTargetBlockRequest>(diffCheck, { });
+
+        if (shouldUpdate) {
+            await this._config.api.organizationBlocks.updateOrganizationTargetBlock(
+                organizationId, blockId, updateObj);
+        }
+        return diffCheck;
+    }
+
+    private targetBlockDiffCheck(
+        params: TargetBlockParametersJson,
+        remoteBlock: models.OrganizationTargetBlock,
+    ) {
+        type TargetBlockMetadataUpdateRequest = Omit<models.UpdateOrganizationTargetBlockRequest,
+            'dockerContainer' | 'parameters'>;
+        const diffCheck: {
+            [K in keyof TargetBlockMetadataUpdateRequest]: { oldVal: unknown, newVal: unknown }
+        } = {
+            name: { oldVal: remoteBlock.name, newVal: params.info.name },
+            description: { oldVal: remoteBlock.description, newVal: params.info.description },
+            requestsCpu: { oldVal: remoteBlock.requestsCpu, newVal: params.info.requestsCpu },
+            requestsMemory: { oldVal: remoteBlock.requestsMemory, newVal: params.info.requestsMemory },
+            limitsCpu: { oldVal: remoteBlock.limitsCpu, newVal: params.info.limitsCpu },
+            limitsMemory: { oldVal: remoteBlock.limitsMemory, newVal: params.info.limitsMemory },
+            sourceCodeDownloadStaffOnly: {
+                oldVal: remoteBlock.sourceCodeDownloadStaffOnly,
+                newVal: params.info.sourceCodeDownloadStaffOnly,
+            },
+        };
+        return diffCheck;
+    }
+    // End target blocks
 
     private getDiffedProperties(diffCheck: { [k: string]: { oldVal: any, newVal: any } }) {
         let ret: { prop: string, oldVal: any, newVal: any }[] = [];

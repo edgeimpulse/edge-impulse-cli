@@ -816,6 +816,7 @@ export * from './tunerSpaceImpulse';
 export * from './tunerTrial';
 export * from './tunerTrialImpulse';
 export * from './tutorialType';
+export * from './uIState';
 export * from './updateAIActionRequest';
 export * from './updateDatasetVersionRequest';
 export * from './updateEventSubscriptionRequest';

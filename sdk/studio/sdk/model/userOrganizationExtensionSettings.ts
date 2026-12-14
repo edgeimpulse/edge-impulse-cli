@@ -2,6 +2,10 @@
 
 export type UserOrganizationExtensionSettings = {
     /**
+    * Whether extensions are enabled for this organization.
+    */
+    extensionsEnabled?: boolean;
+    /**
     * Whether organization members may create extensions.
     */
     extensionsAllowMembers?: boolean;

@@ -107,7 +107,14 @@ export type DSPParameterResponse = {
     version?: number;
 };
 
-export type CLIBlockType = 'machine-learning' | 'transform' | 'synthetic-data' | 'ai-action' | 'deploy' | 'dsp';
+export type CLIBlockType =
+    'machine-learning' |
+    'transform' |
+    'synthetic-data' |
+    'ai-action' |
+    'deploy' |
+    'dsp' |
+    'target';
 
 export type BlockConfigItemV2 = {
     organizationId: number;

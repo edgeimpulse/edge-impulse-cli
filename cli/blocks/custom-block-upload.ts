@@ -12,6 +12,8 @@ export function getUploadTypeForBlockType(blockType: CLIBlockType): models.Uploa
             return 'deploy';
         case 'machine-learning':
             return 'transferLearning';
+        case 'target':
+            return 'target';
         case 'transform':
         case 'synthetic-data':
         case 'ai-action':

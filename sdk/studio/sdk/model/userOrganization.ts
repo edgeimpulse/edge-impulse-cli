@@ -2,6 +2,7 @@
 
 import type { EntitlementLimits } from './entitlementLimits';
 import type { OrganizationMemberRole } from './organizationMemberRole';
+import type { UserExperiment } from './userExperiment';
 import type { UserOrganizationExtensionSettings } from './userOrganizationExtensionSettings';
 
 export type UserOrganization = {
@@ -60,4 +61,8 @@ export type UserOrganization = {
         name: string;
         link: string;
     };
+    /**
+    * Experiments that the organization has access to.
+    */
+    experiments: UserExperiment[];
 };

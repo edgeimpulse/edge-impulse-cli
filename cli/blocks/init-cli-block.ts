@@ -10,6 +10,7 @@ import {
     DeployBlockParametersJson, DSPBlockParametersJson,
     MachineLearningBlockParametersJson,
     SyntheticDataBlockParametersJson,
+    TargetBlockParametersJson,
     TransformBlockParametersJson
 } from "./parameter-types";
 import { CLIBlockType, DSPParameterItem } from "../../shared/parameters-json-types";
@@ -90,6 +91,8 @@ export class InitCLIBlock {
                 return await this.initDSPBlock(organizationInfo);
             case 'deploy':
                 return await this.initDeployBlock(organizationInfo);
+            case 'target':
+                return await this.initTargetBlock(organizationInfo);
             case 'machine-learning':
                 return await this.initMachineLearningBlock(organizationInfo);
             case 'synthetic-data':
@@ -370,6 +373,53 @@ export class InitCLIBlock {
         await this._blockConfigManager.saveConfig({
             organizationId: organizationId,
             id: selectedBlock ? selectedBlock.id : undefined,
+        });
+    }
+
+    private async initTargetBlock(organizationInfo: models.OrganizationInfoResponse) {
+        const organizationId = organizationInfo.organization.id;
+        const existingBlocks = (
+            await this._config.api.organizationBlocks.listOrganizationTargetBlocks(organizationId)
+        ).targetBlocks;
+        const createOrUpdate = await this.createOrUpdate(existingBlocks);
+        const selectedBlock = createOrUpdate === 'update' ?
+            await this.selectExistingBlock(existingBlocks) :
+            undefined;
+
+        let parameters: TargetBlockParametersJson | undefined;
+        if (await pathExists(this._paths.parametersJson)) {
+            parameters = <TargetBlockParametersJson>JSON.parse(
+                await fs.promises.readFile(this._paths.parametersJson, 'utf-8'));
+            if (parameters?.type !== 'target') {
+                throw new Error('Unexpected value for "type" in "parameters.json" (expected target)');
+            }
+            if (parameters.version !== 1) {
+                throw new Error('Unexpected value for "version" in "parameters.json" (expected 1)');
+            }
+        }
+        else if (selectedBlock?.parameters) {
+            parameters = <TargetBlockParametersJson>JSON.parse(JSON.stringify(selectedBlock.parameters));
+            parameters.info = {
+                ...parameters.info,
+                name: selectedBlock.name,
+                description: selectedBlock.description,
+                requestsCpu: selectedBlock.requestsCpu,
+                requestsMemory: selectedBlock.requestsMemory,
+                limitsCpu: selectedBlock.limitsCpu,
+                limitsMemory: selectedBlock.limitsMemory,
+                sourceCodeDownloadStaffOnly: selectedBlock.sourceCodeDownloadStaffOnly,
+            };
+            await this._blockConfigManager.saveParameters(parameters);
+        }
+
+        if (!parameters) {
+            console.log('');
+            console.log(`You'll need a parameters.json file describing this target block before you can push it.`);
+        }
+
+        await this._blockConfigManager.saveConfig({
+            organizationId,
+            id: selectedBlock?.id,
         });
     }
 

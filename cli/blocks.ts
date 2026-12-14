@@ -237,6 +237,8 @@ let pushingBlockJobId: { organizationId: number, jobId: number } | undefined;
         console.log(`Attaching block to organization '${organizationInfo.organization.name}'`);
 
         if (!blockConfig) {
+            const targetBlocksEnabled = organizationInfo.experiments.some(experiment =>
+                experiment.type === 'target-blocks' && experiment.enabled);
             let blockList = organizationInfo.organization.isDeveloperProfile ?
                 [
                     {
@@ -262,6 +264,10 @@ let pushingBlockJobId: { organizationId: number, jobId: number } | undefined;
                         value: 'deploy'
                     },
                     {
+                        name: 'Target block',
+                        value: 'target'
+                    },
+                    {
                         name: 'DSP block',
                         value: 'dsp'
                     },
@@ -274,7 +280,7 @@ let pushingBlockJobId: { organizationId: number, jobId: number } | undefined;
             // Select the type of block
             let blockTypeInqRes = await inquirer.prompt([{
                 type: 'list',
-                choices: blockList,
+                choices: blockList.filter(block => block.value !== 'target' || targetBlocksEnabled),
                 name: 'type',
                 message: 'Choose a type of block' +
                     (organizationInfo.organization.isDeveloperProfile ?
@@ -505,6 +511,22 @@ let pushingBlockJobId: { organizationId: number, jobId: number } | undefined;
 
                     newResponse = await config.api.organizationBlocks.addOrganizationDeployBlock(
                         organizationId, newObj);
+                }
+                else if (currentBlockConfig.type === 'target') {
+                    const info = currentBlockConfig.parameters.info;
+                    type TargetBlockMetadataRequest = Omit<models.AddOrganizationTargetBlockRequest,
+                        'dockerContainer' | 'parameters' | 'sourceCodeDownloadStaffOnly'>;
+                    const newObj: TurnOptionalIntoOrUndefined<TargetBlockMetadataRequest> = {
+                        name: blockName,
+                        description: blockDescription,
+                        requestsCpu: info.requestsCpu,
+                        requestsMemory: info.requestsMemory,
+                        limitsCpu: info.limitsCpu,
+                        limitsMemory: info.limitsMemory,
+                    };
+                    newResponse = await config.api.organizationBlocks.addOrganizationTargetBlock(
+                        organizationId, newObj);
+                    shouldOverwriteConfigAfterPush = true;
                 }
                 else if (currentBlockConfig.type === 'dsp') {
                     const runtime = currentBlockConfig.parameters.info.runtime ?? 'container';
@@ -766,6 +788,13 @@ let pushingBlockJobId: { organizationId: number, jobId: number } | undefined;
                         currentBlockConfig.parameters,
                     );
                 }
+                else if (currentBlockConfig.type === 'target') {
+                    diffedProps = await updateRemoteBlock.getDiffedPropertiesForTargetBlock(
+                        organizationId,
+                        currentBlockConfig.config.id,
+                        currentBlockConfig.parameters,
+                    );
+                }
 
                 if (diffedProps.length > 0) {
                     console.log('');
@@ -988,6 +1017,13 @@ let pushingBlockJobId: { organizationId: number, jobId: number } | undefined;
                         currentBlockConfig.parameters,
                     );
                 }
+                else if (currentBlockConfig.type === 'target') {
+                    await updateRemoteBlock.updateTargetBlock(
+                        currentBlockConfig.config.organizationId,
+                        currentBlockConfig.config.id,
+                        currentBlockConfig.parameters,
+                    );
+                }
             }
 
             if (currentBlockConfig.type === 'transform') {
@@ -1006,6 +1042,12 @@ let pushingBlockJobId: { organizationId: number, jobId: number } | undefined;
                     `for every project under ${organizationName}.`);
                 console.log(`You can set the block image or update details at ` +
                     organizationStudioPath);
+            }
+            else if (currentBlockConfig.type === 'target') {
+                const organizationStudioPath = studioUrl + '/organization/' + organizationId;
+                console.log(`Your target block has been updated and its targets are now available ` +
+                    `to projects under ${organizationName}.`);
+                console.log(`You can manage organization blocks at ${organizationStudioPath}`);
             }
             else if (currentBlockConfig.type === 'dsp') {
                 if (currentBlockConfig.parameters.info.runtime === 'pyodide_v1') {
@@ -1101,6 +1143,12 @@ let pushingBlockJobId: { organizationId: number, jobId: number } | undefined;
         }
 
         const blockType = currentBlockConfig.type;
+
+        if (blockType === 'target') {
+            console.error('Target blocks cannot be run with "edge-impulse-blocks runner". ' +
+                'Deployments and profiling run through Studio jobs.');
+            process.exit(1);
+        }
 
         try {
             let dockerContainerName = `ei-block-${(currentBlockConfig.config.id ? currentBlockConfig.config.id : cwd)}`;

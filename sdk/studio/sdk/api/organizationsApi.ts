@@ -35,7 +35,7 @@ import { Authentication, VoidAuth, RequestOptionsType, convertISODateStringsOnOb
 import { HttpBasicAuth, ApiKeyAuth, OAuth } from '../model/models';
 
 import { HttpError, RequestDetailedFile, RequestFile } from './apis';
-import type { AddApiKeyResponse, AddMemberRequest, AddOrganizationApiKeyRequest, AdminCreateOrganizationDataExportRequest, AdminCreateProjectRequest, AdminGetMetricsResponse, AdminGetOrganizationComputeTimeUsageResponse, AdminGetOrganizationsResponse, AdminGetReportResponse, AdminGetReportsResponse, AdminGetUserMetricsResponse, AdminGetUserResponse, AdminGetUsersResponse, AdminListProjectsResponse, AdminOrganizationInfoResponse, AdminProjectInfoResponse, AdminUpdateOrganizationDataExportRequest, AdminUpdateOrganizationRequest, AdminUpdateUserRequest, CreateMultiProjectDeploymentRequest, CreateOrganizationRequest, CreateOrganizationResponse, CreateProjectResponse, DevelopmentBoardRequest, DevelopmentBoardRequestUpdate, EnterpriseLimitsIncreaseRequest, EnterpriseUpgradeOrTrialExtensionRequest, EntityCreatedResponse, GenericApiResponse, GetCurrentOrganizationApiKeyInfoResponse, GetOrganizationDataExportResponse, GetOrganizationDataExportsResponse, GetWhitelabelResponse, InviteOrganizationMemberRequest, ListJobsResponse, ListOrganizationApiKeysResponse, ListOrganizationsResponse, ListProjectsResponse, OrganizationInfoResponse, OrganizationMetricsResponse, ProjectVisibility, RemoveMemberRequest, SetMemberDatasetsRequest, SetMemberRoleRequest, StartJobResponse, UpdateOrganizationRequest, UpdateProjectRequest, UpdateThemeColorsRequest, UpdateWhitelabelDefaultDeploymentTargetRequest, UpdateWhitelabelDeploymentOptionsOrderRequest, UpdateWhitelabelDeploymentTargetsRequest, UpdateWhitelabelLearningBlocksRequest, UpdateWhitelabelRequest, UploadAssetResponse, UploadReadmeImageResponse, UserTierEnum, WhitelabelAdminCreateOrganizationRequest } from '../model/models';
+import type { AddApiKeyResponse, AddMemberRequest, AddOrganizationApiKeyRequest, AdminCreateOrganizationDataExportRequest, AdminCreateProjectRequest, AdminGetMetricsResponse, AdminGetOrganizationComputeTimeUsageResponse, AdminGetOrganizationsResponse, AdminGetReportResponse, AdminGetReportsResponse, AdminGetUserMetricsResponse, AdminGetUserResponse, AdminGetUsersResponse, AdminListProjectsResponse, AdminOrganizationInfoResponse, AdminProjectInfoResponse, AdminUpdateOrganizationDataExportRequest, AdminUpdateOrganizationRequest, AdminUpdateUserRequest, CreateMultiProjectDeploymentRequest, CreateOrganizationRequest, CreateOrganizationResponse, CreateProjectResponse, DevelopmentBoardRequest, DevelopmentBoardRequestUpdate, EnterpriseLimitsIncreaseRequest, EnterpriseUpgradeOrTrialExtensionRequest, EntityCreatedResponse, GenericApiResponse, GetCurrentOrganizationApiKeyInfoResponse, GetOrganizationDataExportResponse, GetOrganizationDataExportsResponse, GetWhitelabelResponse, InviteOrganizationMemberRequest, JobDetailsResponse, JobLogsResponse, JobMetricsResponse, JobParentTypeEnum, ListJobsResponse, ListOrganizationApiKeysResponse, ListOrganizationsResponse, ListProjectsResponse, OrganizationInfoResponse, OrganizationMetricsResponse, ProjectVisibility, RemoveMemberRequest, SetMemberDatasetsRequest, SetMemberRoleRequest, StartJobResponse, UpdateOrganizationRequest, UpdateProjectRequest, UpdateThemeColorsRequest, UpdateWhitelabelDefaultDeploymentTargetRequest, UpdateWhitelabelDeploymentOptionsOrderRequest, UpdateWhitelabelDeploymentTargetsRequest, UpdateWhitelabelLearningBlocksRequest, UpdateWhitelabelRequest, UploadAssetResponse, UploadReadmeImageResponse, UserTierEnum, WhitelabelAdminCreateOrganizationRequest } from '../model/models';
 
 function isDetailedRequestFile(file: RequestFile): file is RequestDetailedFile {
     return typeof file === 'object' && file !== null && 'value' in file;
@@ -100,6 +100,21 @@ export type uploadOrganizationReadmeImageFormParams = {
 type whitelabelAdminCreateOrganizationUsageReportQueryParams = {
     startDate: Date,
     endDate: Date,
+};
+
+type whitelabelAdminGetJobDetailsQueryParams = {
+    parentType: JobParentTypeEnum,
+    includeChildrenJobs?: boolean,
+};
+
+type whitelabelAdminGetJobsLogsQueryParams = {
+    parentType: JobParentTypeEnum,
+    limit: number,
+    offset: number,
+};
+
+type whitelabelAdminGetJobsMetricsQueryParams = {
+    parentType: JobParentTypeEnum,
 };
 
 type whitelabelAdminGetOrganizationComputeTimeUsageQueryParams = {
@@ -4416,6 +4431,362 @@ export class OrganizationsApi {
         const resp = this.handleResponse(
             response,
             'GetWhitelabelResponse'
+        );
+        if (options?.responseHeadersCallback) {
+            const headerCb = options.responseHeadersCallback;
+            // on next tick, so we have time to handle the response
+            setTimeout(() => {
+                headerCb(Object.fromEntries(response.headers.entries()));
+            }, 0);
+        }
+        return resp;
+    }
+
+    /**
+     * White label admin only API for details of a project or organization job within the white label.
+     * @summary White Label Admin - Get job execution details
+     * @param organizationId Organization ID
+     * @param jobId Job ID
+     * @param parentType Job parent type (project, organization, or standalone)
+     * @param includeChildrenJobs Include the details of each of the children jobs (recursively)
+     */
+    public async whitelabelAdminGetJobDetails (organizationId: number, jobId: number, queryParams: whitelabelAdminGetJobDetailsQueryParams, options: {
+        headers: { [name: string]: string },
+        responseHeadersCallback?: (headers: { [name: string]: string }) => void
+    } = {headers: { } }) : Promise<JobDetailsResponse> {
+        const localVarPath = this.basePath + '/api/organizations/{organizationId}/whitelabel/jobs/{jobId}/details'
+            .replace('{' + 'organizationId' + '}', encodeURIComponent(String(organizationId)))
+            .replace('{' + 'jobId' + '}', encodeURIComponent(String(jobId)));
+        let queryParameters: Record<string, string> = {};
+        let localVarHeaderParams: Record<string, string> = {
+            'User-Agent': 'edgeimpulse-api nodejs',
+            'Content-Type': 'application/json',
+            ...this.defaultHeaders,
+        };
+        const produces = ['application/json'];
+        // give precedence to 'application/json'
+        if (produces.indexOf('application/json') >= 0) {
+            localVarHeaderParams.Accept = 'application/json';
+        } else {
+            localVarHeaderParams.Accept = produces.join(',');
+        }
+        let localVarFormParams: LocalFormParams | undefined;
+
+        // verify required parameter 'organizationId' is not null or undefined
+
+
+        if (organizationId === null || organizationId === undefined) {
+            throw new Error('Required parameter organizationId was null or undefined when calling whitelabelAdminGetJobDetails.');
+        }
+
+        // verify required parameter 'jobId' is not null or undefined
+
+
+        if (jobId === null || jobId === undefined) {
+            throw new Error('Required parameter jobId was null or undefined when calling whitelabelAdminGetJobDetails.');
+        }
+
+        // verify required parameter 'parentType' is not null or undefined
+
+        if (queryParams.parentType === null || queryParams.parentType === undefined) {
+            throw new Error('Required parameter queryParams.parentType was null or undefined when calling whitelabelAdminGetJobDetails.');
+        }
+
+
+        if (typeof queryParams?.parentType !== 'undefined' && queryParams?.parentType !== null) {
+            queryParameters['parentType'] = <string><any>queryParams.parentType;
+        }
+        if (typeof queryParams?.includeChildrenJobs !== 'undefined' && queryParams?.includeChildrenJobs !== null) {
+            queryParameters['includeChildrenJobs'] = <string><any>queryParams.includeChildrenJobs;
+        }
+        localVarHeaderParams = {
+            ...localVarHeaderParams,
+            ...options.headers,
+            ...this.opts.extraHeaders,
+        };
+
+        const queryString = Object.entries(queryParameters)
+            .filter(([, value]) => value !== undefined)
+            .map(([key, value]) => `${key}=${encodeURIComponent(String(value))}`)
+            .join('&');
+
+        let localVarUrl = localVarPath + (queryString ? `?${queryString}` : '');
+        let localVarRequestOptions: RequestOptionsType = {
+            method: 'GET',
+            headers: { ...localVarHeaderParams },
+        };
+
+
+        let requestOptions = localVarRequestOptions;
+        let url = localVarUrl;
+        const auth_ApiKeyAuthentication = await this.authentications.ApiKeyAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_ApiKeyAuthentication.requestOptions;
+        url = auth_ApiKeyAuthentication.url;
+
+        const auth_JWTAuthentication = await this.authentications.JWTAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_JWTAuthentication.requestOptions;
+        url = auth_JWTAuthentication.url;
+
+        const auth_JWTHttpHeaderAuthentication = await this.authentications.JWTHttpHeaderAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_JWTHttpHeaderAuthentication.requestOptions;
+        url = auth_JWTHttpHeaderAuthentication.url;
+
+        const auth_OAuth2 = await this.authentications.OAuth2.applyToRequest(requestOptions, url);
+        requestOptions = auth_OAuth2.requestOptions;
+        url = auth_OAuth2.url;
+
+        const authDefault = await this.authentications.default.applyToRequest(requestOptions, url);
+        requestOptions = authDefault.requestOptions;
+        url = authDefault.url;
+
+        applyFormParams(requestOptions, localVarFormParams);
+
+        const response = await fetch(url, requestOptions);
+        const resp = this.handleResponse(
+            response,
+            'JobDetailsResponse'
+        );
+        if (options?.responseHeadersCallback) {
+            const headerCb = options.responseHeadersCallback;
+            // on next tick, so we have time to handle the response
+            setTimeout(() => {
+                headerCb(Object.fromEntries(response.headers.entries()));
+            }, 0);
+        }
+        return resp;
+    }
+
+    /**
+     * White label admin only API for logs of a project or organization job within the white label.
+     * @summary White Label Admin - Get job logs
+     * @param organizationId Organization ID
+     * @param jobId Job ID
+     * @param parentType Job parent type (project, organization, or standalone)
+     * @param limit Maximum number of logs
+     * @param offset Start fetching logs from this offset
+     */
+    public async whitelabelAdminGetJobsLogs (organizationId: number, jobId: number, queryParams: whitelabelAdminGetJobsLogsQueryParams, options: {
+        headers: { [name: string]: string },
+        responseHeadersCallback?: (headers: { [name: string]: string }) => void
+    } = {headers: { } }) : Promise<JobLogsResponse> {
+        const localVarPath = this.basePath + '/api/organizations/{organizationId}/whitelabel/jobs/{jobId}/logs'
+            .replace('{' + 'organizationId' + '}', encodeURIComponent(String(organizationId)))
+            .replace('{' + 'jobId' + '}', encodeURIComponent(String(jobId)));
+        let queryParameters: Record<string, string> = {};
+        let localVarHeaderParams: Record<string, string> = {
+            'User-Agent': 'edgeimpulse-api nodejs',
+            'Content-Type': 'application/json',
+            ...this.defaultHeaders,
+        };
+        const produces = ['application/json'];
+        // give precedence to 'application/json'
+        if (produces.indexOf('application/json') >= 0) {
+            localVarHeaderParams.Accept = 'application/json';
+        } else {
+            localVarHeaderParams.Accept = produces.join(',');
+        }
+        let localVarFormParams: LocalFormParams | undefined;
+
+        // verify required parameter 'organizationId' is not null or undefined
+
+
+        if (organizationId === null || organizationId === undefined) {
+            throw new Error('Required parameter organizationId was null or undefined when calling whitelabelAdminGetJobsLogs.');
+        }
+
+        // verify required parameter 'jobId' is not null or undefined
+
+
+        if (jobId === null || jobId === undefined) {
+            throw new Error('Required parameter jobId was null or undefined when calling whitelabelAdminGetJobsLogs.');
+        }
+
+        // verify required parameter 'parentType' is not null or undefined
+
+        if (queryParams.parentType === null || queryParams.parentType === undefined) {
+            throw new Error('Required parameter queryParams.parentType was null or undefined when calling whitelabelAdminGetJobsLogs.');
+        }
+
+
+        // verify required parameter 'limit' is not null or undefined
+
+        if (queryParams.limit === null || queryParams.limit === undefined) {
+            throw new Error('Required parameter queryParams.limit was null or undefined when calling whitelabelAdminGetJobsLogs.');
+        }
+
+
+        // verify required parameter 'offset' is not null or undefined
+
+        if (queryParams.offset === null || queryParams.offset === undefined) {
+            throw new Error('Required parameter queryParams.offset was null or undefined when calling whitelabelAdminGetJobsLogs.');
+        }
+
+
+        if (typeof queryParams?.parentType !== 'undefined' && queryParams?.parentType !== null) {
+            queryParameters['parentType'] = <string><any>queryParams.parentType;
+        }
+        if (typeof queryParams?.limit !== 'undefined' && queryParams?.limit !== null) {
+            queryParameters['limit'] = <string><any>queryParams.limit;
+        }
+        if (typeof queryParams?.offset !== 'undefined' && queryParams?.offset !== null) {
+            queryParameters['offset'] = <string><any>queryParams.offset;
+        }
+        localVarHeaderParams = {
+            ...localVarHeaderParams,
+            ...options.headers,
+            ...this.opts.extraHeaders,
+        };
+
+        const queryString = Object.entries(queryParameters)
+            .filter(([, value]) => value !== undefined)
+            .map(([key, value]) => `${key}=${encodeURIComponent(String(value))}`)
+            .join('&');
+
+        let localVarUrl = localVarPath + (queryString ? `?${queryString}` : '');
+        let localVarRequestOptions: RequestOptionsType = {
+            method: 'GET',
+            headers: { ...localVarHeaderParams },
+        };
+
+
+        let requestOptions = localVarRequestOptions;
+        let url = localVarUrl;
+        const auth_ApiKeyAuthentication = await this.authentications.ApiKeyAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_ApiKeyAuthentication.requestOptions;
+        url = auth_ApiKeyAuthentication.url;
+
+        const auth_JWTAuthentication = await this.authentications.JWTAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_JWTAuthentication.requestOptions;
+        url = auth_JWTAuthentication.url;
+
+        const auth_JWTHttpHeaderAuthentication = await this.authentications.JWTHttpHeaderAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_JWTHttpHeaderAuthentication.requestOptions;
+        url = auth_JWTHttpHeaderAuthentication.url;
+
+        const auth_OAuth2 = await this.authentications.OAuth2.applyToRequest(requestOptions, url);
+        requestOptions = auth_OAuth2.requestOptions;
+        url = auth_OAuth2.url;
+
+        const authDefault = await this.authentications.default.applyToRequest(requestOptions, url);
+        requestOptions = authDefault.requestOptions;
+        url = authDefault.url;
+
+        applyFormParams(requestOptions, localVarFormParams);
+
+        const response = await fetch(url, requestOptions);
+        const resp = this.handleResponse(
+            response,
+            'JobLogsResponse'
+        );
+        if (options?.responseHeadersCallback) {
+            const headerCb = options.responseHeadersCallback;
+            // on next tick, so we have time to handle the response
+            setTimeout(() => {
+                headerCb(Object.fromEntries(response.headers.entries()));
+            }, 0);
+        }
+        return resp;
+    }
+
+    /**
+     * White label admin only API for metrics of a project or organization job within the white label.
+     * @summary White Label Admin - Get job usage metrics
+     * @param organizationId Organization ID
+     * @param jobId Job ID
+     * @param parentType Job parent type (project, organization, or standalone)
+     */
+    public async whitelabelAdminGetJobsMetrics (organizationId: number, jobId: number, queryParams: whitelabelAdminGetJobsMetricsQueryParams, options: {
+        headers: { [name: string]: string },
+        responseHeadersCallback?: (headers: { [name: string]: string }) => void
+    } = {headers: { } }) : Promise<JobMetricsResponse> {
+        const localVarPath = this.basePath + '/api/organizations/{organizationId}/whitelabel/jobs/{jobId}/metrics'
+            .replace('{' + 'organizationId' + '}', encodeURIComponent(String(organizationId)))
+            .replace('{' + 'jobId' + '}', encodeURIComponent(String(jobId)));
+        let queryParameters: Record<string, string> = {};
+        let localVarHeaderParams: Record<string, string> = {
+            'User-Agent': 'edgeimpulse-api nodejs',
+            'Content-Type': 'application/json',
+            ...this.defaultHeaders,
+        };
+        const produces = ['application/json'];
+        // give precedence to 'application/json'
+        if (produces.indexOf('application/json') >= 0) {
+            localVarHeaderParams.Accept = 'application/json';
+        } else {
+            localVarHeaderParams.Accept = produces.join(',');
+        }
+        let localVarFormParams: LocalFormParams | undefined;
+
+        // verify required parameter 'organizationId' is not null or undefined
+
+
+        if (organizationId === null || organizationId === undefined) {
+            throw new Error('Required parameter organizationId was null or undefined when calling whitelabelAdminGetJobsMetrics.');
+        }
+
+        // verify required parameter 'jobId' is not null or undefined
+
+
+        if (jobId === null || jobId === undefined) {
+            throw new Error('Required parameter jobId was null or undefined when calling whitelabelAdminGetJobsMetrics.');
+        }
+
+        // verify required parameter 'parentType' is not null or undefined
+
+        if (queryParams.parentType === null || queryParams.parentType === undefined) {
+            throw new Error('Required parameter queryParams.parentType was null or undefined when calling whitelabelAdminGetJobsMetrics.');
+        }
+
+
+        if (typeof queryParams?.parentType !== 'undefined' && queryParams?.parentType !== null) {
+            queryParameters['parentType'] = <string><any>queryParams.parentType;
+        }
+        localVarHeaderParams = {
+            ...localVarHeaderParams,
+            ...options.headers,
+            ...this.opts.extraHeaders,
+        };
+
+        const queryString = Object.entries(queryParameters)
+            .filter(([, value]) => value !== undefined)
+            .map(([key, value]) => `${key}=${encodeURIComponent(String(value))}`)
+            .join('&');
+
+        let localVarUrl = localVarPath + (queryString ? `?${queryString}` : '');
+        let localVarRequestOptions: RequestOptionsType = {
+            method: 'GET',
+            headers: { ...localVarHeaderParams },
+        };
+
+
+        let requestOptions = localVarRequestOptions;
+        let url = localVarUrl;
+        const auth_ApiKeyAuthentication = await this.authentications.ApiKeyAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_ApiKeyAuthentication.requestOptions;
+        url = auth_ApiKeyAuthentication.url;
+
+        const auth_JWTAuthentication = await this.authentications.JWTAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_JWTAuthentication.requestOptions;
+        url = auth_JWTAuthentication.url;
+
+        const auth_JWTHttpHeaderAuthentication = await this.authentications.JWTHttpHeaderAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_JWTHttpHeaderAuthentication.requestOptions;
+        url = auth_JWTHttpHeaderAuthentication.url;
+
+        const auth_OAuth2 = await this.authentications.OAuth2.applyToRequest(requestOptions, url);
+        requestOptions = auth_OAuth2.requestOptions;
+        url = auth_OAuth2.url;
+
+        const authDefault = await this.authentications.default.applyToRequest(requestOptions, url);
+        requestOptions = authDefault.requestOptions;
+        url = authDefault.url;
+
+        applyFormParams(requestOptions, localVarFormParams);
+
+        const response = await fetch(url, requestOptions);
+        const resp = this.handleResponse(
+            response,
+            'JobMetricsResponse'
         );
         if (options?.responseHeadersCallback) {
             const headerCb = options.responseHeadersCallback;

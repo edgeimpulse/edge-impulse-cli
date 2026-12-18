@@ -75,6 +75,10 @@ export enum UserApiApiKeys {
     JWTHttpHeaderAuthentication,
 }
 
+type createUserQueryParams = {
+    signupPolicyKey?: string,
+};
+
 type getCurrentUserQueryParams = {
     excludeProjects?: boolean,
 };
@@ -1140,8 +1144,9 @@ export class UserApi {
      * Create a new user and project. This API is no longer publicly available. Sign up at https://studio.edgeimpulse.com/signup instead.
      * @summary Create user
      * @param createUserRequest 
+     * @param signupPolicyKey Signup policy to apply to this account creation.
      */
-    public async createUser (createUserRequest: CreateUserRequest, options: {
+    public async createUser (createUserRequest: CreateUserRequest, queryParams?: createUserQueryParams, options: {
         headers: { [name: string]: string },
         responseHeadersCallback?: (headers: { [name: string]: string }) => void
     } = {headers: { } }) : Promise<CreateUserResponse> {
@@ -1168,6 +1173,9 @@ export class UserApi {
             throw new Error('Required parameter createUserRequest was null or undefined when calling createUser.');
         }
 
+        if (typeof queryParams?.signupPolicyKey !== 'undefined' && queryParams?.signupPolicyKey !== null) {
+            queryParameters['signupPolicyKey'] = <string><any>queryParams.signupPolicyKey;
+        }
         localVarHeaderParams = {
             ...localVarHeaderParams,
             ...options.headers,

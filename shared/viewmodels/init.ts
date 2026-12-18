@@ -94,4 +94,5 @@ export enum PageType {
     OAuthConsent = 203,
     VerifySignupSuccess = 204,
     OpenExternalApp = 205,
+    SignupPendingApproval = 206,
 }

@@ -35,7 +35,7 @@ import { Authentication, VoidAuth, RequestOptionsType, convertISODateStringsOnOb
 import { HttpBasicAuth, ApiKeyAuth, OAuth } from '../model/models';
 
 import { HttpError, RequestDetailedFile, RequestFile } from './apis';
-import type { AdminAddDisallowedEmailDomainRequest, AdminAddOrUpdateSSODomainIdPsRequest, AdminAddOrganizationUserRequest, AdminAddProjectUserRequest, AdminAddUserRequest, AdminCreateOauthClientRequest, AdminCreateOauthClientResponse, AdminCreateOrganizationDataExportRequest, AdminCreateOrganizationRequest, AdminCreateProjectRequest, AdminCreateSignupApprovalRequest, AdminGetDataMigrationResponse, AdminGetDataMigrationsResponse, AdminGetDisallowedEmailDomainsResponse, AdminGetMetricsResponse, AdminGetOauthClientResponse, AdminGetOauthClientsResponse, AdminGetOrganizationComputeTimeUsageResponse, AdminGetOrganizationsResponse, AdminGetReportResponse, AdminGetReportsResponse, AdminGetSSOSettingsResponse, AdminGetSignupApprovalRequestResponse, AdminGetTrashBinResponse, AdminGetTrialResponse, AdminGetUserIdsResponse, AdminGetUserMetricsResponse, AdminGetUserResponse, AdminGetUsersResponse, AdminListProjectsResponse, AdminOrganizationInfoResponse, AdminProjectInfoResponse, AdminProjectKillSwitchResponse, AdminRotateOauthClientSecretResponse, AdminStartEnterpriseTrialRequest, AdminToggleDataMigrationRequest, AdminUpdateConfigRequest, AdminUpdateOauthClientRequest, AdminUpdateOrganizationDataExportRequest, AdminUpdateOrganizationExtensionSettingsRequest, AdminUpdateOrganizationRequest, AdminUpdateTrialRequest, AdminUpdateUserPermissionsRequest, AdminUpdateUserRequest, CreateOrganizationResponse, CreateProjectResponse, EntityCreatedResponse, Feature, FindUserResponse, GenericApiResponse, GetEmailVerificationCodeResponse, GetFeatureFlagsResponse, GetOrganizationDataExportResponse, GetOrganizationDataExportsResponse, GetStudioConfigResponse, JobDetailsResponse, JobLogsResponse, JobMetricsResponse, JobParentTypeEnum, ListFirstPartyExtensionsResponse, ListJobsResponse, ListOrganizationDataResponse, ListPortalFilesInFolderResponse, ListSamplesResponse, OauthClientProperties, StartJobResponse, UpdateProjectRequest, UserTierEnum } from '../model/models';
+import type { AdminAddDisallowedEmailDomainRequest, AdminAddOrUpdateSSODomainIdPsRequest, AdminAddOrganizationUserRequest, AdminAddProjectUserRequest, AdminAddUserRequest, AdminCreateOauthClientRequest, AdminCreateOauthClientResponse, AdminCreateOrganizationDataExportRequest, AdminCreateOrganizationRequest, AdminCreateProjectRequest, AdminCreateSignupApprovalRequest, AdminCreateSignupPolicyRequest, AdminGetDataMigrationResponse, AdminGetDataMigrationsResponse, AdminGetDisallowedEmailDomainsResponse, AdminGetMetricsResponse, AdminGetOauthClientResponse, AdminGetOauthClientsResponse, AdminGetOrganizationComputeTimeUsageResponse, AdminGetOrganizationsResponse, AdminGetReportResponse, AdminGetReportsResponse, AdminGetSSOSettingsResponse, AdminGetSignupApprovalRequestResponse, AdminGetSignupPolicyResponse, AdminGetTrashBinResponse, AdminGetTrialResponse, AdminGetUserIdsResponse, AdminGetUserMetricsResponse, AdminGetUserResponse, AdminGetUsersResponse, AdminListProjectsResponse, AdminListSignupPoliciesResponse, AdminOrganizationInfoResponse, AdminProjectInfoResponse, AdminProjectKillSwitchResponse, AdminRotateOauthClientSecretResponse, AdminStartEnterpriseTrialRequest, AdminToggleDataMigrationRequest, AdminUpdateConfigRequest, AdminUpdateOauthClientRequest, AdminUpdateOrganizationDataExportRequest, AdminUpdateOrganizationExtensionSettingsRequest, AdminUpdateOrganizationRequest, AdminUpdateSignupPolicyRequest, AdminUpdateTrialRequest, AdminUpdateUserPermissionsRequest, AdminUpdateUserRequest, CreateOrganizationResponse, CreateProjectResponse, EntityCreatedResponse, Feature, FindUserResponse, GenericApiResponse, GetEmailVerificationCodeResponse, GetFeatureFlagsResponse, GetOrganizationDataExportResponse, GetOrganizationDataExportsResponse, GetStudioConfigResponse, JobDetailsResponse, JobLogsResponse, JobMetricsResponse, JobParentTypeEnum, ListFirstPartyExtensionsResponse, ListJobsResponse, ListOrganizationDataResponse, ListPortalFilesInFolderResponse, ListSamplesResponse, OauthClientProperties, StartJobResponse, UpdateProjectRequest, UserTierEnum } from '../model/models';
 
 function isDetailedRequestFile(file: RequestFile): file is RequestDetailedFile {
     return typeof file === 'object' && file !== null && 'value' in file;
@@ -1600,6 +1600,97 @@ export class AdminApi {
     }
 
     /**
+     * Admin-only API to create a signup policy. Users can sign up through the policy at `/signup/{key}` when the policy is active. 
+     * @summary Create signup policy
+     * @param adminCreateSignupPolicyRequest 
+     */
+    public async adminCreateSignupPolicy (adminCreateSignupPolicyRequest: AdminCreateSignupPolicyRequest, options: {
+        headers: { [name: string]: string },
+        responseHeadersCallback?: (headers: { [name: string]: string }) => void
+    } = {headers: { } }) : Promise<EntityCreatedResponse> {
+        const localVarPath = this.basePath + '/api/admin/signup-policies';
+        let queryParameters: Record<string, string> = {};
+        let localVarHeaderParams: Record<string, string> = {
+            'User-Agent': 'edgeimpulse-api nodejs',
+            'Content-Type': 'application/json',
+            ...this.defaultHeaders,
+        };
+        const produces = ['application/json'];
+        // give precedence to 'application/json'
+        if (produces.indexOf('application/json') >= 0) {
+            localVarHeaderParams.Accept = 'application/json';
+        } else {
+            localVarHeaderParams.Accept = produces.join(',');
+        }
+        let localVarFormParams: LocalFormParams | undefined;
+
+        // verify required parameter 'adminCreateSignupPolicyRequest' is not null or undefined
+
+
+        if (adminCreateSignupPolicyRequest === null || adminCreateSignupPolicyRequest === undefined) {
+            throw new Error('Required parameter adminCreateSignupPolicyRequest was null or undefined when calling adminCreateSignupPolicy.');
+        }
+
+        localVarHeaderParams = {
+            ...localVarHeaderParams,
+            ...options.headers,
+            ...this.opts.extraHeaders,
+        };
+
+        const queryString = Object.entries(queryParameters)
+            .filter(([, value]) => value !== undefined)
+            .map(([key, value]) => `${key}=${encodeURIComponent(String(value))}`)
+            .join('&');
+
+        let localVarUrl = localVarPath + (queryString ? `?${queryString}` : '');
+        let localVarRequestOptions: RequestOptionsType = {
+            method: 'POST',
+            headers: { ...localVarHeaderParams },
+        };
+
+        localVarRequestOptions.body = JSON.stringify(adminCreateSignupPolicyRequest);
+
+
+        let requestOptions = localVarRequestOptions;
+        let url = localVarUrl;
+        const auth_ApiKeyAuthentication = await this.authentications.ApiKeyAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_ApiKeyAuthentication.requestOptions;
+        url = auth_ApiKeyAuthentication.url;
+
+        const auth_JWTAuthentication = await this.authentications.JWTAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_JWTAuthentication.requestOptions;
+        url = auth_JWTAuthentication.url;
+
+        const auth_JWTHttpHeaderAuthentication = await this.authentications.JWTHttpHeaderAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_JWTHttpHeaderAuthentication.requestOptions;
+        url = auth_JWTHttpHeaderAuthentication.url;
+
+        const auth_OAuth2 = await this.authentications.OAuth2.applyToRequest(requestOptions, url);
+        requestOptions = auth_OAuth2.requestOptions;
+        url = auth_OAuth2.url;
+
+        const authDefault = await this.authentications.default.applyToRequest(requestOptions, url);
+        requestOptions = authDefault.requestOptions;
+        url = authDefault.url;
+
+        applyFormParams(requestOptions, localVarFormParams);
+
+        const response = await fetch(url, requestOptions);
+        const resp = this.handleResponse(
+            response,
+            'EntityCreatedResponse'
+        );
+        if (options?.responseHeadersCallback) {
+            const headerCb = options.responseHeadersCallback;
+            // on next tick, so we have time to handle the response
+            setTimeout(() => {
+                headerCb(Object.fromEntries(response.headers.entries()));
+            }, 0);
+        }
+        return resp;
+    }
+
+    /**
      * Admin-only API to create an enterprise trial for a user.
      * @summary Create user enterprise trial
      * @param adminStartEnterpriseTrialRequest 
@@ -2467,6 +2558,96 @@ export class AdminApi {
 
         if (domainName === null || domainName === undefined) {
             throw new Error('Required parameter domainName was null or undefined when calling adminDeleteSSODomainIdPs.');
+        }
+
+        localVarHeaderParams = {
+            ...localVarHeaderParams,
+            ...options.headers,
+            ...this.opts.extraHeaders,
+        };
+
+        const queryString = Object.entries(queryParameters)
+            .filter(([, value]) => value !== undefined)
+            .map(([key, value]) => `${key}=${encodeURIComponent(String(value))}`)
+            .join('&');
+
+        let localVarUrl = localVarPath + (queryString ? `?${queryString}` : '');
+        let localVarRequestOptions: RequestOptionsType = {
+            method: 'DELETE',
+            headers: { ...localVarHeaderParams },
+        };
+
+
+        let requestOptions = localVarRequestOptions;
+        let url = localVarUrl;
+        const auth_ApiKeyAuthentication = await this.authentications.ApiKeyAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_ApiKeyAuthentication.requestOptions;
+        url = auth_ApiKeyAuthentication.url;
+
+        const auth_JWTAuthentication = await this.authentications.JWTAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_JWTAuthentication.requestOptions;
+        url = auth_JWTAuthentication.url;
+
+        const auth_JWTHttpHeaderAuthentication = await this.authentications.JWTHttpHeaderAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_JWTHttpHeaderAuthentication.requestOptions;
+        url = auth_JWTHttpHeaderAuthentication.url;
+
+        const auth_OAuth2 = await this.authentications.OAuth2.applyToRequest(requestOptions, url);
+        requestOptions = auth_OAuth2.requestOptions;
+        url = auth_OAuth2.url;
+
+        const authDefault = await this.authentications.default.applyToRequest(requestOptions, url);
+        requestOptions = authDefault.requestOptions;
+        url = authDefault.url;
+
+        applyFormParams(requestOptions, localVarFormParams);
+
+        const response = await fetch(url, requestOptions);
+        const resp = this.handleResponse(
+            response,
+            'GenericApiResponse'
+        );
+        if (options?.responseHeadersCallback) {
+            const headerCb = options.responseHeadersCallback;
+            // on next tick, so we have time to handle the response
+            setTimeout(() => {
+                headerCb(Object.fromEntries(response.headers.entries()));
+            }, 0);
+        }
+        return resp;
+    }
+
+    /**
+     * Admin-only API to permanently delete a signup policy. Only meant for cleaning up after integration tests, and not available in production. The policy\'s links to users and projects are deleted with it, so they no longer get its restrictions. To stop new signups through a policy without affecting existing users, deactivate it through the update API instead (set `active` to false). 
+     * @summary Delete signup policy
+     * @param signupPolicyKey Key of the signup policy (also used as the signup URL slug, e.g. /signup/{key})
+     */
+    public async adminDeleteSignupPolicy (signupPolicyKey: string, options: {
+        headers: { [name: string]: string },
+        responseHeadersCallback?: (headers: { [name: string]: string }) => void
+    } = {headers: { } }) : Promise<GenericApiResponse> {
+        const localVarPath = this.basePath + '/api/admin/signup-policies/{signupPolicyKey}'
+            .replace('{' + 'signupPolicyKey' + '}', encodeURIComponent(String(signupPolicyKey)));
+        let queryParameters: Record<string, string> = {};
+        let localVarHeaderParams: Record<string, string> = {
+            'User-Agent': 'edgeimpulse-api nodejs',
+            'Content-Type': 'application/json',
+            ...this.defaultHeaders,
+        };
+        const produces = ['application/json'];
+        // give precedence to 'application/json'
+        if (produces.indexOf('application/json') >= 0) {
+            localVarHeaderParams.Accept = 'application/json';
+        } else {
+            localVarHeaderParams.Accept = produces.join(',');
+        }
+        let localVarFormParams: LocalFormParams | undefined;
+
+        // verify required parameter 'signupPolicyKey' is not null or undefined
+
+
+        if (signupPolicyKey === null || signupPolicyKey === undefined) {
+            throw new Error('Required parameter signupPolicyKey was null or undefined when calling adminDeleteSignupPolicy.');
         }
 
         localVarHeaderParams = {
@@ -6067,6 +6248,96 @@ export class AdminApi {
     }
 
     /**
+     * Admin-only API to get a signup policy by its key.
+     * @summary Get signup policy
+     * @param signupPolicyKey Key of the signup policy (also used as the signup URL slug, e.g. /signup/{key})
+     */
+    public async adminGetSignupPolicy (signupPolicyKey: string, options: {
+        headers: { [name: string]: string },
+        responseHeadersCallback?: (headers: { [name: string]: string }) => void
+    } = {headers: { } }) : Promise<AdminGetSignupPolicyResponse> {
+        const localVarPath = this.basePath + '/api/admin/signup-policies/{signupPolicyKey}'
+            .replace('{' + 'signupPolicyKey' + '}', encodeURIComponent(String(signupPolicyKey)));
+        let queryParameters: Record<string, string> = {};
+        let localVarHeaderParams: Record<string, string> = {
+            'User-Agent': 'edgeimpulse-api nodejs',
+            'Content-Type': 'application/json',
+            ...this.defaultHeaders,
+        };
+        const produces = ['application/json'];
+        // give precedence to 'application/json'
+        if (produces.indexOf('application/json') >= 0) {
+            localVarHeaderParams.Accept = 'application/json';
+        } else {
+            localVarHeaderParams.Accept = produces.join(',');
+        }
+        let localVarFormParams: LocalFormParams | undefined;
+
+        // verify required parameter 'signupPolicyKey' is not null or undefined
+
+
+        if (signupPolicyKey === null || signupPolicyKey === undefined) {
+            throw new Error('Required parameter signupPolicyKey was null or undefined when calling adminGetSignupPolicy.');
+        }
+
+        localVarHeaderParams = {
+            ...localVarHeaderParams,
+            ...options.headers,
+            ...this.opts.extraHeaders,
+        };
+
+        const queryString = Object.entries(queryParameters)
+            .filter(([, value]) => value !== undefined)
+            .map(([key, value]) => `${key}=${encodeURIComponent(String(value))}`)
+            .join('&');
+
+        let localVarUrl = localVarPath + (queryString ? `?${queryString}` : '');
+        let localVarRequestOptions: RequestOptionsType = {
+            method: 'GET',
+            headers: { ...localVarHeaderParams },
+        };
+
+
+        let requestOptions = localVarRequestOptions;
+        let url = localVarUrl;
+        const auth_ApiKeyAuthentication = await this.authentications.ApiKeyAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_ApiKeyAuthentication.requestOptions;
+        url = auth_ApiKeyAuthentication.url;
+
+        const auth_JWTAuthentication = await this.authentications.JWTAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_JWTAuthentication.requestOptions;
+        url = auth_JWTAuthentication.url;
+
+        const auth_JWTHttpHeaderAuthentication = await this.authentications.JWTHttpHeaderAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_JWTHttpHeaderAuthentication.requestOptions;
+        url = auth_JWTHttpHeaderAuthentication.url;
+
+        const auth_OAuth2 = await this.authentications.OAuth2.applyToRequest(requestOptions, url);
+        requestOptions = auth_OAuth2.requestOptions;
+        url = auth_OAuth2.url;
+
+        const authDefault = await this.authentications.default.applyToRequest(requestOptions, url);
+        requestOptions = authDefault.requestOptions;
+        url = authDefault.url;
+
+        applyFormParams(requestOptions, localVarFormParams);
+
+        const response = await fetch(url, requestOptions);
+        const resp = this.handleResponse(
+            response,
+            'AdminGetSignupPolicyResponse'
+        );
+        if (options?.responseHeadersCallback) {
+            const headerCb = options.responseHeadersCallback;
+            // on next tick, so we have time to handle the response
+            setTimeout(() => {
+                headerCb(Object.fromEntries(response.headers.entries()));
+            }, 0);
+        }
+        return resp;
+    }
+
+    /**
      * Admin-only API to get all studio config.
      * @summary Get all studio config
      */
@@ -7096,6 +7367,87 @@ export class AdminApi {
         const resp = this.handleResponse(
             response,
             'ListOrganizationDataResponse'
+        );
+        if (options?.responseHeadersCallback) {
+            const headerCb = options.responseHeadersCallback;
+            // on next tick, so we have time to handle the response
+            setTimeout(() => {
+                headerCb(Object.fromEntries(response.headers.entries()));
+            }, 0);
+        }
+        return resp;
+    }
+
+    /**
+     * Admin-only API to list all signup policies (that are not deleted).
+     * @summary List signup policies
+     */
+    public async adminListSignupPolicies (options: {
+        headers: { [name: string]: string },
+        responseHeadersCallback?: (headers: { [name: string]: string }) => void
+    } = {headers: { } }) : Promise<AdminListSignupPoliciesResponse> {
+        const localVarPath = this.basePath + '/api/admin/signup-policies';
+        let queryParameters: Record<string, string> = {};
+        let localVarHeaderParams: Record<string, string> = {
+            'User-Agent': 'edgeimpulse-api nodejs',
+            'Content-Type': 'application/json',
+            ...this.defaultHeaders,
+        };
+        const produces = ['application/json'];
+        // give precedence to 'application/json'
+        if (produces.indexOf('application/json') >= 0) {
+            localVarHeaderParams.Accept = 'application/json';
+        } else {
+            localVarHeaderParams.Accept = produces.join(',');
+        }
+        let localVarFormParams: LocalFormParams | undefined;
+
+        localVarHeaderParams = {
+            ...localVarHeaderParams,
+            ...options.headers,
+            ...this.opts.extraHeaders,
+        };
+
+        const queryString = Object.entries(queryParameters)
+            .filter(([, value]) => value !== undefined)
+            .map(([key, value]) => `${key}=${encodeURIComponent(String(value))}`)
+            .join('&');
+
+        let localVarUrl = localVarPath + (queryString ? `?${queryString}` : '');
+        let localVarRequestOptions: RequestOptionsType = {
+            method: 'GET',
+            headers: { ...localVarHeaderParams },
+        };
+
+
+        let requestOptions = localVarRequestOptions;
+        let url = localVarUrl;
+        const auth_ApiKeyAuthentication = await this.authentications.ApiKeyAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_ApiKeyAuthentication.requestOptions;
+        url = auth_ApiKeyAuthentication.url;
+
+        const auth_JWTAuthentication = await this.authentications.JWTAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_JWTAuthentication.requestOptions;
+        url = auth_JWTAuthentication.url;
+
+        const auth_JWTHttpHeaderAuthentication = await this.authentications.JWTHttpHeaderAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_JWTHttpHeaderAuthentication.requestOptions;
+        url = auth_JWTHttpHeaderAuthentication.url;
+
+        const auth_OAuth2 = await this.authentications.OAuth2.applyToRequest(requestOptions, url);
+        requestOptions = auth_OAuth2.requestOptions;
+        url = auth_OAuth2.url;
+
+        const authDefault = await this.authentications.default.applyToRequest(requestOptions, url);
+        requestOptions = authDefault.requestOptions;
+        url = authDefault.url;
+
+        applyFormParams(requestOptions, localVarFormParams);
+
+        const response = await fetch(url, requestOptions);
+        const resp = this.handleResponse(
+            response,
+            'AdminListSignupPoliciesResponse'
         );
         if (options?.responseHeadersCallback) {
             const headerCb = options.responseHeadersCallback;
@@ -9474,6 +9826,106 @@ export class AdminApi {
         };
 
         localVarRequestOptions.body = JSON.stringify(updateProjectRequest);
+
+
+        let requestOptions = localVarRequestOptions;
+        let url = localVarUrl;
+        const auth_ApiKeyAuthentication = await this.authentications.ApiKeyAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_ApiKeyAuthentication.requestOptions;
+        url = auth_ApiKeyAuthentication.url;
+
+        const auth_JWTAuthentication = await this.authentications.JWTAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_JWTAuthentication.requestOptions;
+        url = auth_JWTAuthentication.url;
+
+        const auth_JWTHttpHeaderAuthentication = await this.authentications.JWTHttpHeaderAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_JWTHttpHeaderAuthentication.requestOptions;
+        url = auth_JWTHttpHeaderAuthentication.url;
+
+        const auth_OAuth2 = await this.authentications.OAuth2.applyToRequest(requestOptions, url);
+        requestOptions = auth_OAuth2.requestOptions;
+        url = auth_OAuth2.url;
+
+        const authDefault = await this.authentications.default.applyToRequest(requestOptions, url);
+        requestOptions = authDefault.requestOptions;
+        url = authDefault.url;
+
+        applyFormParams(requestOptions, localVarFormParams);
+
+        const response = await fetch(url, requestOptions);
+        const resp = this.handleResponse(
+            response,
+            'GenericApiResponse'
+        );
+        if (options?.responseHeadersCallback) {
+            const headerCb = options.responseHeadersCallback;
+            // on next tick, so we have time to handle the response
+            setTimeout(() => {
+                headerCb(Object.fromEntries(response.headers.entries()));
+            }, 0);
+        }
+        return resp;
+    }
+
+    /**
+     * Admin-only API to update a signup policy. Fields that are not passed in are left untouched. 
+     * @summary Update signup policy
+     * @param signupPolicyKey Key of the signup policy (also used as the signup URL slug, e.g. /signup/{key})
+     * @param adminUpdateSignupPolicyRequest 
+     */
+    public async adminUpdateSignupPolicy (signupPolicyKey: string, adminUpdateSignupPolicyRequest: AdminUpdateSignupPolicyRequest, options: {
+        headers: { [name: string]: string },
+        responseHeadersCallback?: (headers: { [name: string]: string }) => void
+    } = {headers: { } }) : Promise<GenericApiResponse> {
+        const localVarPath = this.basePath + '/api/admin/signup-policies/{signupPolicyKey}'
+            .replace('{' + 'signupPolicyKey' + '}', encodeURIComponent(String(signupPolicyKey)));
+        let queryParameters: Record<string, string> = {};
+        let localVarHeaderParams: Record<string, string> = {
+            'User-Agent': 'edgeimpulse-api nodejs',
+            'Content-Type': 'application/json',
+            ...this.defaultHeaders,
+        };
+        const produces = ['application/json'];
+        // give precedence to 'application/json'
+        if (produces.indexOf('application/json') >= 0) {
+            localVarHeaderParams.Accept = 'application/json';
+        } else {
+            localVarHeaderParams.Accept = produces.join(',');
+        }
+        let localVarFormParams: LocalFormParams | undefined;
+
+        // verify required parameter 'signupPolicyKey' is not null or undefined
+
+
+        if (signupPolicyKey === null || signupPolicyKey === undefined) {
+            throw new Error('Required parameter signupPolicyKey was null or undefined when calling adminUpdateSignupPolicy.');
+        }
+
+        // verify required parameter 'adminUpdateSignupPolicyRequest' is not null or undefined
+
+
+        if (adminUpdateSignupPolicyRequest === null || adminUpdateSignupPolicyRequest === undefined) {
+            throw new Error('Required parameter adminUpdateSignupPolicyRequest was null or undefined when calling adminUpdateSignupPolicy.');
+        }
+
+        localVarHeaderParams = {
+            ...localVarHeaderParams,
+            ...options.headers,
+            ...this.opts.extraHeaders,
+        };
+
+        const queryString = Object.entries(queryParameters)
+            .filter(([, value]) => value !== undefined)
+            .map(([key, value]) => `${key}=${encodeURIComponent(String(value))}`)
+            .join('&');
+
+        let localVarUrl = localVarPath + (queryString ? `?${queryString}` : '');
+        let localVarRequestOptions: RequestOptionsType = {
+            method: 'POST',
+            headers: { ...localVarHeaderParams },
+        };
+
+        localVarRequestOptions.body = JSON.stringify(adminUpdateSignupPolicyRequest);
 
 
         let requestOptions = localVarRequestOptions;

@@ -5,7 +5,6 @@ import type { ImageInputScaling } from './imageInputScaling';
 import type { ObjectDetectionLastLayer } from './objectDetectionLastLayer';
 import type { OrganizationTransferLearningBlockCustomVariant } from './organizationTransferLearningBlockCustomVariant';
 import type { OrganizationTransferLearningOperatesOn } from './organizationTransferLearningOperatesOn';
-import type { PublicProjectTierAvailability } from './publicProjectTierAvailability';
 
 export type UpdateOrganizationTransferLearningBlockRequest = {
     name?: string;
@@ -23,7 +22,14 @@ export type UpdateOrganizationTransferLearningBlockRequest = {
     * If `isPublic` is true, the list of devices (from latencyDevices) for which this model can be shown.
     */
     isPublicForDevices?: string[];
-    publicProjectTierAvailability?: PublicProjectTierAvailability;
+    /**
+    * Whether this public block is available to individual developer projects.
+    */
+    availableToIndividualDeveloperProjects?: boolean;
+    /**
+    * Whether this public block is available to whitelabel projects.
+    */
+    availableToWhitelabelProjects?: boolean;
     /**
     * URL to the source code of this custom learn block.
     */

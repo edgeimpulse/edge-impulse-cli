@@ -3,10 +3,30 @@
 export type UpdateOrganizationTargetBlockRequest = {
     name?: string;
     description?: string;
-    requestsCpu?: number;
-    requestsMemory?: number;
-    limitsCpu?: number;
-    limitsMemory?: number;
+    /**
+    * Docker container that implements this target block.
+    */
+    dockerContainer?: string;
+    /**
+    * Target-block parameters.json.
+    */
+    parameters?: object;
+    /**
+    * CPU request override. Set to null to use the organization default; omit to leave unchanged.
+    */
+    requestsCpu?: number | null;
+    /**
+    * Memory request override. Set to null to use the organization default; omit to leave unchanged.
+    */
+    requestsMemory?: number | null;
+    /**
+    * CPU limit override. Set to null to use the organization default; omit to leave unchanged.
+    */
+    limitsCpu?: number | null;
+    /**
+    * Memory limit override. Set to null to use the organization default; omit to leave unchanged.
+    */
+    limitsMemory?: number | null;
     /**
     * Whether source code downloads are limited to staff users.
     */

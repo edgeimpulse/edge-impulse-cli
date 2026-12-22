@@ -3,8 +3,20 @@
 export type AddOrganizationTargetBlockRequest = {
     name: string;
     description: string;
+    /**
+    * Docker container that implements this target block.
+    */
+    dockerContainer?: string;
+    /**
+    * Target-block parameters.json.
+    */
+    parameters?: object;
     requestsCpu?: number;
     requestsMemory?: number;
     limitsCpu?: number;
     limitsMemory?: number;
+    /**
+    * Whether source code downloads are limited to staff users.
+    */
+    sourceCodeDownloadStaffOnly?: boolean;
 };

@@ -35,7 +35,7 @@ import { Authentication, VoidAuth, RequestOptionsType, convertISODateStringsOnOb
 import { HttpBasicAuth, ApiKeyAuth, OAuth } from '../model/models';
 
 import { HttpError, RequestDetailedFile, RequestFile } from './apis';
-import type { AddOrganizationDspBlockRequest, AddOrganizationSecretRequest, AddOrganizationTargetBlockRequest, AddOrganizationTransferLearningBlockRequest, AddOrganizationTransformationBlockRequest, EntityCreatedResponse, ExportBlockResponse, ExtensionAuthMethod, ExtensionNavbarLocation, ExtensionVisibility, GenericApiResponse, GetOrganizationDeployBlockResponse, GetOrganizationDspBlockResponse, GetOrganizationExtensionBlockResponse, GetOrganizationTargetBlockResponse, GetOrganizationTransferLearningBlockResponse, GetOrganizationTransformationBlockResponse, GetPublicOrganizationTransformationBlockResponse, LearnBlockType, ListOrganizationDeployBlocksResponse, ListOrganizationDspBlocksResponse, ListOrganizationExtensionBlocksResponse, ListOrganizationSecretsResponse, ListOrganizationTargetBlocksResponse, ListOrganizationTransferLearningBlocksResponse, ListOrganizationTransformationBlocksResponse, ListPublicOrganizationTransformationBlocksResponse, ProjectApiKeyRole, PublicProjectTierAvailability, UpdateOrganizationDspBlockRequest, UpdateOrganizationTargetBlockRequest, UpdateOrganizationTransferLearningBlockRequest, UpdateOrganizationTransformationBlockRequest } from '../model/models';
+import type { AddOrganizationDspBlockRequest, AddOrganizationSecretRequest, AddOrganizationTargetBlockRequest, AddOrganizationTransferLearningBlockRequest, AddOrganizationTransformationBlockRequest, EntityCreatedResponse, ExportBlockResponse, ExtensionAuthMethod, ExtensionNavbarLocation, ExtensionVisibility, GenericApiResponse, GetOrganizationDeployBlockResponse, GetOrganizationDspBlockResponse, GetOrganizationExtensionBlockResponse, GetOrganizationTargetBlockResponse, GetOrganizationTransferLearningBlockResponse, GetOrganizationTransformationBlockResponse, GetPublicOrganizationTransformationBlockResponse, LearnBlockType, ListOrganizationDeployBlocksResponse, ListOrganizationDspBlocksResponse, ListOrganizationExtensionBlocksResponse, ListOrganizationPublicExtensionsResponse, ListOrganizationSecretsResponse, ListOrganizationTargetBlocksResponse, ListOrganizationTransferLearningBlocksResponse, ListOrganizationTransformationBlocksResponse, ListPublicOrganizationTransformationBlocksResponse, ProjectApiKeyRole, UpdateOrganizationDspBlockRequest, UpdateOrganizationTargetBlockRequest, UpdateOrganizationTransferLearningBlockRequest, UpdateOrganizationTransformationBlockRequest } from '../model/models';
 
 function isDetailedRequestFile(file: RequestFile): file is RequestDetailedFile {
     return typeof file === 'object' && file !== null && 'value' in file;
@@ -106,7 +106,9 @@ export type addOrganizationExtensionBlockFormParams = {
     navbarLocation: ExtensionNavbarLocation,
     requiredApiKeyRole: ProjectApiKeyRole,
     visibility?: ExtensionVisibility,
-    publicProjectTierAvailability?: PublicProjectTierAvailability,
+    isPublic?: boolean,
+    availableToIndividualDeveloperProjects?: boolean,
+    availableToWhitelabelProjects?: boolean,
     indBlockNoLongerAvailable?: boolean,
     blockNoLongerAvailableReason?: string,
     authMethod: ExtensionAuthMethod,
@@ -146,7 +148,9 @@ export type updateOrganizationExtensionBlockFormParams = {
     navbarLocation?: ExtensionNavbarLocation,
     requiredApiKeyRole?: ProjectApiKeyRole,
     visibility?: ExtensionVisibility,
-    publicProjectTierAvailability?: PublicProjectTierAvailability,
+    isPublic?: boolean,
+    availableToIndividualDeveloperProjects?: boolean,
+    availableToWhitelabelProjects?: boolean,
     indBlockNoLongerAvailable?: boolean,
     blockNoLongerAvailableReason?: string,
     authMethod?: ExtensionAuthMethod,
@@ -586,7 +590,9 @@ export class OrganizationBlocksApi {
      * @param logo Optional logo image for the extension.
      * @param navbarIcon Optional Font Awesome icon class for the navigation item.
      * @param visibility 
-     * @param publicProjectTierAvailability 
+     * @param isPublic Whether this block is publicly available to Edge Impulse users (if false, then only for members of the owning organization)
+     * @param availableToIndividualDeveloperProjects Whether this public block is available to individual developer projects.
+     * @param availableToWhitelabelProjects Whether this public block is available to whitelabel projects.
      * @param indBlockNoLongerAvailable Whether this extension is no longer available.
      * @param blockNoLongerAvailableReason Reason this extension is no longer available.
      * @param requireAdminInstall Whether only organization administrators may install this extension on projects.
@@ -597,7 +603,7 @@ export class OrganizationBlocksApi {
         headers: { [name: string]: string },
         responseHeadersCallback?: (headers: { [name: string]: string }) => void
     } = {headers: { } }) : Promise<EntityCreatedResponse> {
-        const localVarPath = this.basePath + '/api/organizations/{organizationId}/extension'
+        const localVarPath = this.basePath + '/api/organizations/{organizationId}/extensions'
             .replace('{' + 'organizationId' + '}', encodeURIComponent(String(organizationId)));
         let queryParameters: Record<string, string> = {};
         let localVarHeaderParams: Record<string, string> = {
@@ -726,9 +732,19 @@ export class OrganizationBlocksApi {
                 localVarFormParams = appendFormField(localVarFormParams, 'visibility', serializeFormDataValue(params.visibility, 'ExtensionVisibility'));
             }
         }
-        if (params.publicProjectTierAvailability !== undefined) {
-            if (params.publicProjectTierAvailability !== null && params.publicProjectTierAvailability !== undefined) {
-                localVarFormParams = appendFormField(localVarFormParams, 'publicProjectTierAvailability', serializeFormDataValue(params.publicProjectTierAvailability, 'PublicProjectTierAvailability'));
+        if (params.isPublic !== undefined) {
+            if (params.isPublic !== null && params.isPublic !== undefined) {
+                localVarFormParams = appendFormField(localVarFormParams, 'isPublic', serializeFormDataValue(params.isPublic, 'boolean'));
+            }
+        }
+        if (params.availableToIndividualDeveloperProjects !== undefined) {
+            if (params.availableToIndividualDeveloperProjects !== null && params.availableToIndividualDeveloperProjects !== undefined) {
+                localVarFormParams = appendFormField(localVarFormParams, 'availableToIndividualDeveloperProjects', serializeFormDataValue(params.availableToIndividualDeveloperProjects, 'boolean'));
+            }
+        }
+        if (params.availableToWhitelabelProjects !== undefined) {
+            if (params.availableToWhitelabelProjects !== null && params.availableToWhitelabelProjects !== undefined) {
+                localVarFormParams = appendFormField(localVarFormParams, 'availableToWhitelabelProjects', serializeFormDataValue(params.availableToWhitelabelProjects, 'boolean'));
             }
         }
         if (params.indBlockNoLongerAvailable !== undefined) {
@@ -920,7 +936,7 @@ export class OrganizationBlocksApi {
     }
 
     /**
-     * Add target-block metadata before uploading its implementation. This is experimental and may change in the future. 
+     * Create a target block. Supply dockerContainer and parameters together to register an already-built image, or omit both and upload its source through the custom-block upload API. This is experimental and may change in the future. 
      * @summary Add target block
      * @param organizationId Organization ID
      * @param addOrganizationTargetBlockRequest 
@@ -1427,7 +1443,7 @@ export class OrganizationBlocksApi {
         headers: { [name: string]: string },
         responseHeadersCallback?: (headers: { [name: string]: string }) => void
     } = {headers: { } }) : Promise<GenericApiResponse> {
-        const localVarPath = this.basePath + '/api/organizations/{organizationId}/extension/{extensionId}'
+        const localVarPath = this.basePath + '/api/organizations/{organizationId}/extensions/{extensionId}'
             .replace('{' + 'organizationId' + '}', encodeURIComponent(String(organizationId)))
             .replace('{' + 'extensionId' + '}', encodeURIComponent(String(extensionId)));
         let queryParameters: Record<string, string> = {};
@@ -2516,7 +2532,7 @@ export class OrganizationBlocksApi {
         headers: { [name: string]: string },
         responseHeadersCallback?: (headers: { [name: string]: string }) => void
     } = {headers: { } }) : Promise<GetOrganizationExtensionBlockResponse> {
-        const localVarPath = this.basePath + '/api/organizations/{organizationId}/extension/{extensionId}'
+        const localVarPath = this.basePath + '/api/organizations/{organizationId}/extensions/{extensionId}'
             .replace('{' + 'organizationId' + '}', encodeURIComponent(String(organizationId)))
             .replace('{' + 'extensionId' + '}', encodeURIComponent(String(extensionId)));
         let queryParameters: Record<string, string> = {};
@@ -3289,7 +3305,7 @@ export class OrganizationBlocksApi {
         headers: { [name: string]: string },
         responseHeadersCallback?: (headers: { [name: string]: string }) => void
     } = {headers: { } }) : Promise<ListOrganizationExtensionBlocksResponse> {
-        const localVarPath = this.basePath + '/api/organizations/{organizationId}/extension'
+        const localVarPath = this.basePath + '/api/organizations/{organizationId}/extensions'
             .replace('{' + 'organizationId' + '}', encodeURIComponent(String(organizationId)));
         let queryParameters: Record<string, string> = {};
         let localVarHeaderParams: Record<string, string> = {
@@ -3359,6 +3375,96 @@ export class OrganizationBlocksApi {
         const resp = this.handleResponse(
             response,
             'ListOrganizationExtensionBlocksResponse'
+        );
+        if (options?.responseHeadersCallback) {
+            const headerCb = options.responseHeadersCallback;
+            // on next tick, so we have time to handle the response
+            setTimeout(() => {
+                headerCb(Object.fromEntries(response.headers.entries()));
+            }, 0);
+        }
+        return resp;
+    }
+
+    /**
+     * Lists all available public extensions (created by Edge Impulse).
+     * @summary List available public extensions
+     * @param organizationId Organization ID
+     */
+    public async listOrganizationPublicExtensions (organizationId: number, options: {
+        headers: { [name: string]: string },
+        responseHeadersCallback?: (headers: { [name: string]: string }) => void
+    } = {headers: { } }) : Promise<ListOrganizationPublicExtensionsResponse> {
+        const localVarPath = this.basePath + '/api/organizations/{organizationId}/extensions/public'
+            .replace('{' + 'organizationId' + '}', encodeURIComponent(String(organizationId)));
+        let queryParameters: Record<string, string> = {};
+        let localVarHeaderParams: Record<string, string> = {
+            'User-Agent': 'edgeimpulse-api nodejs',
+            'Content-Type': 'application/json',
+            ...this.defaultHeaders,
+        };
+        const produces = ['application/json'];
+        // give precedence to 'application/json'
+        if (produces.indexOf('application/json') >= 0) {
+            localVarHeaderParams.Accept = 'application/json';
+        } else {
+            localVarHeaderParams.Accept = produces.join(',');
+        }
+        let localVarFormParams: LocalFormParams | undefined;
+
+        // verify required parameter 'organizationId' is not null or undefined
+
+
+        if (organizationId === null || organizationId === undefined) {
+            throw new Error('Required parameter organizationId was null or undefined when calling listOrganizationPublicExtensions.');
+        }
+
+        localVarHeaderParams = {
+            ...localVarHeaderParams,
+            ...options.headers,
+            ...this.opts.extraHeaders,
+        };
+
+        const queryString = Object.entries(queryParameters)
+            .filter(([, value]) => value !== undefined)
+            .map(([key, value]) => `${key}=${encodeURIComponent(String(value))}`)
+            .join('&');
+
+        let localVarUrl = localVarPath + (queryString ? `?${queryString}` : '');
+        let localVarRequestOptions: RequestOptionsType = {
+            method: 'GET',
+            headers: { ...localVarHeaderParams },
+        };
+
+
+        let requestOptions = localVarRequestOptions;
+        let url = localVarUrl;
+        const auth_ApiKeyAuthentication = await this.authentications.ApiKeyAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_ApiKeyAuthentication.requestOptions;
+        url = auth_ApiKeyAuthentication.url;
+
+        const auth_JWTAuthentication = await this.authentications.JWTAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_JWTAuthentication.requestOptions;
+        url = auth_JWTAuthentication.url;
+
+        const auth_JWTHttpHeaderAuthentication = await this.authentications.JWTHttpHeaderAuthentication.applyToRequest(requestOptions, url);
+        requestOptions = auth_JWTHttpHeaderAuthentication.requestOptions;
+        url = auth_JWTHttpHeaderAuthentication.url;
+
+        const auth_OAuth2 = await this.authentications.OAuth2.applyToRequest(requestOptions, url);
+        requestOptions = auth_OAuth2.requestOptions;
+        url = auth_OAuth2.url;
+
+        const authDefault = await this.authentications.default.applyToRequest(requestOptions, url);
+        requestOptions = authDefault.requestOptions;
+        url = authDefault.url;
+
+        applyFormParams(requestOptions, localVarFormParams);
+
+        const response = await fetch(url, requestOptions);
+        const resp = this.handleResponse(
+            response,
+            'ListOrganizationPublicExtensionsResponse'
         );
         if (options?.responseHeadersCallback) {
             const headerCb = options.responseHeadersCallback;
@@ -4258,7 +4364,9 @@ export class OrganizationBlocksApi {
      * @param navbarLocation 
      * @param requiredApiKeyRole 
      * @param visibility 
-     * @param publicProjectTierAvailability 
+     * @param isPublic Whether this block is publicly available to Edge Impulse users (if false, then only for members of the owning organization)
+     * @param availableToIndividualDeveloperProjects Whether this public extension is available to individual developer projects.
+     * @param availableToWhitelabelProjects Whether this public extension is available to whitelabel projects.
      * @param indBlockNoLongerAvailable Whether this extension is no longer available.
      * @param blockNoLongerAvailableReason Reason this extension is no longer available.
      * @param authMethod 
@@ -4270,7 +4378,7 @@ export class OrganizationBlocksApi {
         headers: { [name: string]: string },
         responseHeadersCallback?: (headers: { [name: string]: string }) => void
     } = {headers: { } }) : Promise<GenericApiResponse> {
-        const localVarPath = this.basePath + '/api/organizations/{organizationId}/extension/{extensionId}'
+        const localVarPath = this.basePath + '/api/organizations/{organizationId}/extensions/{extensionId}'
             .replace('{' + 'organizationId' + '}', encodeURIComponent(String(organizationId)))
             .replace('{' + 'extensionId' + '}', encodeURIComponent(String(extensionId)));
         let queryParameters: Record<string, string> = {};
@@ -4365,9 +4473,19 @@ export class OrganizationBlocksApi {
                 localVarFormParams = appendFormField(localVarFormParams, 'visibility', serializeFormDataValue(params.visibility, 'ExtensionVisibility'));
             }
         }
-        if (params.publicProjectTierAvailability !== undefined) {
-            if (params.publicProjectTierAvailability !== null && params.publicProjectTierAvailability !== undefined) {
-                localVarFormParams = appendFormField(localVarFormParams, 'publicProjectTierAvailability', serializeFormDataValue(params.publicProjectTierAvailability, 'PublicProjectTierAvailability'));
+        if (params.isPublic !== undefined) {
+            if (params.isPublic !== null && params.isPublic !== undefined) {
+                localVarFormParams = appendFormField(localVarFormParams, 'isPublic', serializeFormDataValue(params.isPublic, 'boolean'));
+            }
+        }
+        if (params.availableToIndividualDeveloperProjects !== undefined) {
+            if (params.availableToIndividualDeveloperProjects !== null && params.availableToIndividualDeveloperProjects !== undefined) {
+                localVarFormParams = appendFormField(localVarFormParams, 'availableToIndividualDeveloperProjects', serializeFormDataValue(params.availableToIndividualDeveloperProjects, 'boolean'));
+            }
+        }
+        if (params.availableToWhitelabelProjects !== undefined) {
+            if (params.availableToWhitelabelProjects !== null && params.availableToWhitelabelProjects !== undefined) {
+                localVarFormParams = appendFormField(localVarFormParams, 'availableToWhitelabelProjects', serializeFormDataValue(params.availableToWhitelabelProjects, 'boolean'));
             }
         }
         if (params.indBlockNoLongerAvailable !== undefined) {
@@ -4459,7 +4577,7 @@ export class OrganizationBlocksApi {
     }
 
     /**
-     * Update target-block metadata. Upload a new archive to replace its implementation. This is experimental and may change in the future. 
+     * Update a target block\'s metadata, container image, or parameters.json. To rebuild from source, upload a new archive through the custom-block upload API. This is experimental and may change in the future. 
      * @summary Update target block
      * @param organizationId Organization ID
      * @param targetBlockId Target block ID.

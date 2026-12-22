@@ -6,7 +6,6 @@ import type { ExtensionNavbarLocation } from './extensionNavbarLocation';
 import type { ExtensionVisibility } from './extensionVisibility';
 import type { LearnBlockType } from './learnBlockType';
 import type { ProjectApiKeyRole } from './projectApiKeyRole';
-import type { PublicProjectTierAvailability } from './publicProjectTierAvailability';
 
 export type ProjectExtension = {
     ownerOrganizationId: number;
@@ -17,7 +16,15 @@ export type ProjectExtension = {
     createdByUser?: CreatedUpdatedByUser;
     description: string;
     visibility: ExtensionVisibility;
-    publicProjectTierAvailability: PublicProjectTierAvailability;
+    isPublic: boolean;
+    /**
+    * Whether this public block is available to individual developer projects.
+    */
+    availableToIndividualDeveloperProjects: boolean;
+    /**
+    * Whether this public block is available to whitelabel projects.
+    */
+    availableToWhitelabelProjects: boolean;
     url: string;
     repositoryUrl?: string;
     navbarLocation: ExtensionNavbarLocation;

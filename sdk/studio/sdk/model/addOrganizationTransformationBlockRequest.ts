@@ -2,7 +2,6 @@
 
 import type { AIActionsOperatesOn } from './aIActionsOperatesOn';
 import type { EnvironmentVariable } from './environmentVariable';
-import type { PublicProjectTierAvailability } from './publicProjectTierAvailability';
 import type { TransformationBlockAdditionalMountPoint } from './transformationBlockAdditionalMountPoint';
 
 export type AddOrganizationTransformationBlockRequest = {
@@ -31,7 +30,14 @@ export type AddOrganizationTransformationBlockRequest = {
     */
     maxRunningTimeStr?: string;
     isPublic?: boolean;
-    publicProjectTierAvailability?: PublicProjectTierAvailability;
+    /**
+    * Whether this public block is available to individual developer projects.
+    */
+    availableToIndividualDeveloperProjects?: boolean;
+    /**
+    * Whether this public block is available to whitelabel projects.
+    */
+    availableToWhitelabelProjects?: boolean;
     /**
     * URL to the source code of this custom learn block.
     */

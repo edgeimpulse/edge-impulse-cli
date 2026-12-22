@@ -88,6 +88,7 @@ export enum PageType {
     OrganizationMultiProjectDeployment = 115,
     OrganizationExtensions = 116,
     OrganizationExtensionFrame = 117,
+    OrganizationTarget = 118,
     UploadPortal = 200,
     Announcement = 201,
     TensorBoardIntegration = 202,

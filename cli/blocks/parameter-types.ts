@@ -57,7 +57,8 @@ export type MachineLearningBlockParametersJson = {
         customModelVariants?: models.OrganizationTransferLearningBlockCustomVariant[];
         displayCategory?: models.BlockDisplayCategory;
         isPublic?: boolean;
-        publicProjectTierAvailability?: models.PublicProjectTierAvailability;
+        availableToIndividualDeveloperProjects?: boolean;
+        availableToWhitelabelProjects?: boolean;
         sourceCodeDownloadStaffOnly?: boolean;
     },
     parameters: DSPParameterItem[];

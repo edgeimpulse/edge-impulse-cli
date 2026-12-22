@@ -2,7 +2,6 @@
 
 import type { BlockDisplayCategory } from './blockDisplayCategory';
 import type { LearnBlockType } from './learnBlockType';
-import type { PublicProjectTierAvailability } from './publicProjectTierAvailability';
 
 export type AllLearnBlocksResponse = {
     /**
@@ -22,6 +21,13 @@ export type AllLearnBlocksResponse = {
         organizationModelId?: number;
         experiment?: string;
         displayCategory?: BlockDisplayCategory;
-        publicProjectTierAvailability?: PublicProjectTierAvailability;
+        /**
+        * Whether this public block is available to individual developer projects.
+        */
+        availableToIndividualDeveloperProjects?: boolean;
+        /**
+        * Whether this public block is available to whitelabel projects.
+        */
+        availableToWhitelabelProjects?: boolean;
     }[];
 };

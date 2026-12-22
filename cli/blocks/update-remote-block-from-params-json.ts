@@ -90,7 +90,8 @@ export class UpdateRemoteBlockFromParamsJson {
             'parameters' |
             'maxRunningTimeStr' |
             'isPublic' |
-            'publicProjectTierAvailability' |
+            'availableToIndividualDeveloperProjects' |
+            'availableToWhitelabelProjects' |
             'repositoryUrl' |
             'showInSyntheticData' |
             'showInAIActions' |
@@ -171,7 +172,8 @@ export class UpdateRemoteBlockFromParamsJson {
             'parameters' |
             'maxRunningTimeStr' |
             'isPublic' |
-            'publicProjectTierAvailability' |
+            'availableToIndividualDeveloperProjects' |
+            'availableToWhitelabelProjects' |
             'repositoryUrl' |
             'showInDataSources' |
             'showInCreateTransformationJob' |
@@ -239,7 +241,8 @@ export class UpdateRemoteBlockFromParamsJson {
             'parameters' |
             'maxRunningTimeStr' |
             'isPublic' |
-            'publicProjectTierAvailability' |
+            'availableToIndividualDeveloperProjects' |
+            'availableToWhitelabelProjects' |
             'repositoryUrl' |
             'showInDataSources' |
             'showInCreateTransformationJob' |
@@ -298,7 +301,8 @@ export class UpdateRemoteBlockFromParamsJson {
             'implementationVersion' |
             'isPublic' |
             'isPublicForDevices' |
-            'publicProjectTierAvailability' |
+            'availableToIndividualDeveloperProjects' |
+            'availableToWhitelabelProjects' |
             'parameters' |
             'indBlockNoLongerAvailable' |
             'blockNoLongerAvailableReason' |

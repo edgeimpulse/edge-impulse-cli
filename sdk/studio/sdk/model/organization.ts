@@ -49,5 +49,5 @@ export type Organization = {
     * The date in which the organization was deleted. If the organization is not deleted, this field is not set.
     */
     deletedDate?: Date;
-    extensionSettings?: OrganizationExtensionSettings;
+    extensionSettings: OrganizationExtensionSettings;
 };

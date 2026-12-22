@@ -2,11 +2,27 @@
 
 export type UpdateOrganizationExtensionSettings = {
     /**
-    * Whether localhost extension development is enabled for the user's developer profile organization.
+    * Whether extensions are enabled for this organization.
+    */
+    extensionsEnabled?: boolean;
+    /**
+    * Whether organization members may create extensions.
+    */
+    extensionsAllowMembers?: boolean;
+    /**
+    * Whether localhost extension development is enabled for this organization.
     */
     extensionsAllowLocalhost?: boolean;
     /**
-    * Domains allowed for organization extensions, including enterprise localhost ports.
+    * Domains allowed for organization extensions.
     */
     extensionsAllowedDomains?: string[];
+    /**
+    * IDs of Edge Impulse first-party extensions allowed for this organization.
+    */
+    extensionsAllowedFirstPartyIds?: number[];
+    /**
+    * Whether all Edge Impulse first-party extensions are allowed for this organization.
+    */
+    extensionsAllowAllFirstParty?: boolean;
 };

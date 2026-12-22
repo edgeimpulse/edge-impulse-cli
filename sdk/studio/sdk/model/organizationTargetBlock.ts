@@ -11,15 +11,15 @@ export type OrganizationTargetBlock = {
     lastUpdated?: Date;
     lastUpdatedByUser?: CreatedUpdatedByUser;
     /**
-    * Container image from the most recent successful target-block build.
+    * Docker container for the current target-block implementation.
     */
     dockerContainer?: string;
     /**
-    * Content hash from the most recent successful target-block build.
+    * Revision hash for the current target-block implementation.
     */
     contentHash?: string;
     /**
-    * Validated parameters.json snapshot from the most recent successful build.
+    * Validated target-block parameters.json.
     */
     parameters?: object;
     requestsCpu?: number;

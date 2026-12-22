@@ -4,25 +4,25 @@ export type OrganizationExtensionSettings = {
     /**
     * Whether extensions are enabled for this organization.
     */
-    extensionsEnabled?: boolean;
+    extensionsEnabled: boolean;
     /**
     * Whether organization members may create extensions.
     */
-    extensionsAllowMembers?: boolean;
+    extensionsAllowMembers: boolean;
     /**
     * Whether localhost extension development is enabled for this organization.
     */
-    extensionsAllowLocalhost?: boolean;
+    extensionsAllowLocalhost: boolean;
     /**
     * Domains allowed for organization extensions.
     */
-    extensionsAllowedDomains?: string[];
+    extensionsAllowedDomains: string[];
     /**
     * IDs of Edge Impulse first-party extensions allowed for this organization.
     */
-    extensionsAllowedFirstPartyIds?: number[];
+    extensionsAllowedFirstPartyIds: number[];
     /**
     * Whether all Edge Impulse first-party extensions are allowed for this organization.
     */
-    extensionsAllowAllFirstParty?: boolean;
+    extensionsAllowAllFirstParty: boolean;
 };

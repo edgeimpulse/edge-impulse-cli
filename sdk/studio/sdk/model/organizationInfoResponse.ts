@@ -51,4 +51,5 @@ export type OrganizationInfoResponse = {
         */
         jobLimitM: number;
     };
+    extensionsTermsOfServiceAccepted: boolean;
 };

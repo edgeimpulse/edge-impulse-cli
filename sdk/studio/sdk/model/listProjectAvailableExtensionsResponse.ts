@@ -12,7 +12,7 @@ export type ListProjectAvailableExtensionsResponse = {
     */
     error?: string;
     /**
-    * This field will be removed once extensions are publicly available
+    * Set to false if your organizational admin has disabled extensions.
     */
     projectHasAccessToExtensions: boolean;
     extensions: ExtensionWithId[];

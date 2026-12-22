@@ -5,7 +5,6 @@ import type { ExtensionNavbarLocation } from './models';
 import type { ExtensionVisibility } from './models';
 import type { LearnBlockType } from './models';
 import type { ProjectApiKeyRole } from './models';
-import type { PublicProjectTierAvailability } from './models';
 
 export type AddOrganizationExtensionBlockRequest = {
     /**
@@ -39,7 +38,19 @@ export type AddOrganizationExtensionBlockRequest = {
     navbarLocation: ExtensionNavbarLocation;
     requiredApiKeyRole: ProjectApiKeyRole;
     visibility?: ExtensionVisibility;
-    publicProjectTierAvailability?: PublicProjectTierAvailability;
+    /**
+    * Whether this block is publicly available to Edge Impulse users (if false, then only for members of the owning
+    * organization)
+    */
+    isPublic?: boolean;
+    /**
+    * Whether this public block is available to individual developer projects.
+    */
+    availableToIndividualDeveloperProjects?: boolean;
+    /**
+    * Whether this public block is available to whitelabel projects.
+    */
+    availableToWhitelabelProjects?: boolean;
     /**
     * Whether this extension is no longer available.
     */

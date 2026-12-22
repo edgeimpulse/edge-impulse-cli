@@ -4,7 +4,6 @@ import type { AIActionsOperatesOn } from './aIActionsOperatesOn';
 import type { CreatedUpdatedByUser } from './createdUpdatedByUser';
 import type { DSPGroupItem } from './dSPGroupItem';
 import type { EnvironmentVariable } from './environmentVariable';
-import type { PublicProjectTierAvailability } from './publicProjectTierAvailability';
 import type { TransformationBlockAdditionalMountPoint } from './transformationBlockAdditionalMountPoint';
 import type { TransformationJobOperatesOnEnum } from './transformationJobOperatesOnEnum';
 
@@ -59,7 +58,14 @@ export type OrganizationTransformationBlock = {
     * organization)
     */
     isPublic: boolean;
-    publicProjectTierAvailability: PublicProjectTierAvailability;
+    /**
+    * Whether this public block is available to individual developer projects.
+    */
+    availableToIndividualDeveloperProjects: boolean;
+    /**
+    * Whether this public block is available to whitelabel projects.
+    */
+    availableToWhitelabelProjects: boolean;
     /**
     * Whether to show this block in 'Data sources'. Only applies for standalone blocks.
     */

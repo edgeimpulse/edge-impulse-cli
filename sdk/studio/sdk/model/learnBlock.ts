@@ -3,7 +3,6 @@
 import type { BlockDisplayCategory } from './blockDisplayCategory';
 import type { BlockType } from './blockType';
 import type { LearnBlockType } from './learnBlockType';
-import type { PublicProjectTierAvailability } from './publicProjectTierAvailability';
 
 export type LearnBlock = {
     type: LearnBlockType;
@@ -13,11 +12,14 @@ export type LearnBlock = {
     name: string;
     recommended: boolean;
     organizationModelId?: number;
-    publicProjectTierAvailability?: PublicProjectTierAvailability;
     /**
-    * Whether this block is publicly available to only enterprise users
+    * Whether this public block is available to individual developer projects.
     */
-    isPublicEnterpriseOnly?: boolean;
+    availableToIndividualDeveloperProjects?: boolean;
+    /**
+    * Whether this public block is available to whitelabel projects.
+    */
+    availableToWhitelabelProjects?: boolean;
     blockType: BlockType;
     displayCategory?: BlockDisplayCategory;
     /**

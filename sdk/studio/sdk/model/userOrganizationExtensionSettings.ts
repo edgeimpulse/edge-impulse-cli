@@ -8,13 +8,13 @@ export type UserOrganizationExtensionSettings = {
     /**
     * Whether organization members may create extensions.
     */
-    extensionsAllowMembers?: boolean;
+    extensionsAllowMembers: boolean;
     /**
     * Whether localhost extension development is enabled for this organization.
     */
-    extensionsAllowLocalhost?: boolean;
+    extensionsAllowLocalhost: boolean;
     /**
     * Domains allowed for organization extensions, including enterprise localhost ports.
     */
-    extensionsAllowedDomains?: string[];
+    extensionsAllowedDomains: string[];
 };
